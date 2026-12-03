@@ -27,8 +27,13 @@ export function buildQuoteMessage(d) {
 }
 
 async function postJSON(url, body, headers = {}) {
+  // Solo HTTPS: nunca se envían datos personales sin cifrar
+  if (!/^https:\/\//i.test(url || '')) throw new Error('URL de envío no válida');
   const res = await fetch(url, {
     method: 'POST',
+    credentials: 'omit',
+    referrerPolicy: 'strict-origin-when-cross-origin',
+    signal: AbortSignal.timeout(15000),
     headers: { 'Content-Type': 'application/json', Accept: 'application/json', ...headers },
     body: JSON.stringify(body),
   });
