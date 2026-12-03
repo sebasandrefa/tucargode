@@ -25,6 +25,14 @@ const empty = {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^\+?[0-9\s().-]{7,20}$/;
+// Límites de longitud (también se aplican con maxLength en cada campo)
+const MAX = { firstName: 60, lastName: 60, email: 254, whatsapp: 20, city: 80, message: 1000 };
+const SHIPPING_TYPES = ['air', 'sea', 'unsure'];
+const COOLDOWN_MS = 30000; // intervalo mínimo entre envíos
+
+/** Quita caracteres de control y espacios sobrantes antes de enviar. */
+// eslint-disable-next-line no-control-regex -- remover caracteres de controle é o objetivo
+const clean = (v) => String(v ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim();
 
 function validate(v) {
   const e = {};
@@ -35,7 +43,13 @@ function validate(v) {
   if (!v.city.trim()) e.city = 'Indica tu ciudad en Alemania.';
   if (!v.destination) e.destination = 'Elige un destino.';
   if (!v.shippingType) e.shippingType = 'Elige un tipo de envío.';
-  if (v.weight && !(Number(String(v.weight).replace(',', '.')) > 0)) e.weight = 'Peso no válido.';
+  if (v.destination && !destinations.some((d) => d.id === v.destination)) e.destination = 'Elige un destino.';
+  if (v.shippingType && !SHIPPING_TYPES.includes(v.shippingType)) e.shippingType = 'Elige un tipo de envío.';
+  const kg = Number(String(v.weight).replace(',', '.'));
+  if (v.weight && !(kg > 0 && kg <= 5000)) e.weight = 'Peso no válido.';
+  for (const [k, max] of Object.entries(MAX)) {
+    if (String(v[k] ?? '').length > max && !e[k]) e[k] = `Máximo ${max} caracteres.`;
+  }
   return e;
 }
 
@@ -47,6 +61,7 @@ export default function QuoteForm() {
   const [status, setStatus] = useState('idle');
   const [waUrl, setWaUrl] = useState(null);
   const formRef = useRef(null);
+  const lastSentRef = useRef(0);
 
   useEffect(() => {
     const onPrefill = (e) => {
@@ -70,6 +85,7 @@ export default function QuoteForm() {
   const fieldProps = (k) => ({
     name: k,
     value: values[k],
+    maxLength: MAX[k],
     onChange: set(k),
     onBlur: blur(k),
     error: touched[k] ? errors[k] : undefined,
@@ -86,10 +102,16 @@ export default function QuoteForm() {
       formRef.current?.querySelector(`[name="${Object.keys(errs)[0]}"]`)?.focus();
       return;
     }
+    if (Date.now() - lastSentRef.current < COOLDOWN_MS) {
+      setStatus('error');
+      return;
+    }
+    lastSentRef.current = Date.now();
     setStatus('loading');
     try {
-      const dest = destinations.find((d) => d.id === values.destination);
-      const res = await submitQuote({ ...values, website: undefined, destinationLabel: dest?.label ?? values.destination });
+      const data = Object.fromEntries(Object.keys(empty).filter((k) => k !== 'website').map((k) => [k, clean(values[k])]));
+      const dest = destinations.find((d) => d.id === data.destination);
+      const res = await submitQuote({ ...data, destinationLabel: dest?.label ?? '' });
       if (res.channel === 'whatsapp') {
         setWaUrl(res.url);
         window.open(res.url, '_blank', 'noopener,noreferrer');
