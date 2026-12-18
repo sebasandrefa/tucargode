@@ -18,7 +18,11 @@ const coord = ([lng, lat]) => `${Math.abs(lat).toFixed(2)}° ${lat >= 0 ? 'N' : 
 export function SceneHero() {
   return (
     <section className="scene scene--hero" id="inicio" aria-labelledby="hero-title">
-      <div className="hero__glow" aria-hidden="true" />
+      <div className="aurora" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </div>
       <svg className="hero__route" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
         <g className="hero__mer">
           <ellipse cx="720" cy="980" rx="980" ry="620" />
@@ -36,7 +40,7 @@ export function SceneHero() {
             {siteConfig.legalName} · desde {siteConfig.foundedYear}
           </p>
           <h1 id="hero-title" className="display" data-split="hero">
-            De Alemania <br />a Venezuela.
+            De Alemania <br />a <em>Venezuela.</em>
           </h1>
           <p className="lead" data-reveal>
             Tu carga, en buenas manos. Envíos aéreos y marítimos puerta a puerta.
@@ -122,7 +126,7 @@ export function SceneDusseldorf() {
             Düsseldorf · {howItWorks[0].title} y {howItWorks[1].title.toLowerCase()}
           </p>
           <h2 id="dus-title" className="title title--xl" data-split>
-            Tu carga empieza su viaje en Düsseldorf.
+            Tu carga empieza su viaje en <em>Düsseldorf.</em>
           </h2>
           <p className="lead" data-reveal>
             {connectionStory[0].text}
@@ -198,7 +202,7 @@ export function SceneTravesia() {
           <div className="wrap trav__intro">
             <p className="eyebrow">{connectionStory[2].label}</p>
             <h2 id="trav-title" className="display display--md" data-split>
-              Por avión o por barco.
+              Por avión <em>o</em> por barco.
             </h2>
             <div className="route" role="img" aria-label={`De ${origin.label} a ${caracas.label}: unos ${formatInt(ROUTE_KM)} km en línea recta`}>
               <div className="route__line" aria-hidden="true">
@@ -303,7 +307,7 @@ export function SceneFinal() {
             {siteConfig.legalName}
           </p>
           <h2 id="final-title" className="display display--md" data-split>
-            ¿Enviamos tu próxima caja?
+            ¿Enviamos tu <em>próxima caja</em>?
           </h2>
           <p className="lead" data-reveal>
             Escríbenos por WhatsApp y te ayudamos con tu envío de lunes a sábado.
