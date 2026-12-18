@@ -11,10 +11,14 @@ const deferred = () => {
 
 const motion = deferred();
 const intro = deferred();
+const curtain = deferred();
 
 export const motionReady = motion.promise;
 export const markMotionReady = () => motion.resolve();
 export const introDone = intro.promise;
+/** Se abre el telón de la intro: el hero empieza su entrada. */
+export const curtainOpen = curtain.promise;
+export const markCurtainOpen = () => curtain.resolve();
 export const markIntroDone = () => intro.resolve();
 
 /** Ejecuta fn cuando el navegador esté libre (después de la intro). */
