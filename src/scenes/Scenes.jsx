@@ -179,7 +179,7 @@ export function SceneTravesia() {
             <h2 id="trav-title" className="display display--md" data-split>
               Por avión o por barco.
             </h2>
-            <div className="route" aria-label={`De ${origin.label} a ${caracas.label}: unos ${formatInt(ROUTE_KM)} km en línea recta`}>
+            <div className="route" role="img" aria-label={`De ${origin.label} a ${caracas.label}: unos ${formatInt(ROUTE_KM)} km en línea recta`}>
               <div className="route__line" aria-hidden="true">
                 <span className="route__fill" />
                 <span className="route__dot route__dot--a" />

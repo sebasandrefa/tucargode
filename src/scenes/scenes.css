@@ -69,8 +69,8 @@
   text-decoration: none;
   transition: transform 0.3s var(--v-ease-in), background-color 0.3s;
 }
-.v2 .cta--main { background: var(--v-cta); color: #fff; }
-.v2 .cta--main:hover { background: #b8403a; }
+.v2 .cta--main { background: #b5403a; color: #fff; }
+.v2 .cta--main:hover { background: #9d342f; }
 .v2 .cta--ghost { color: var(--v-text); box-shadow: inset 0 0 0 1px var(--v-line); }
 .v2 .cta--ghost:hover { box-shadow: inset 0 0 0 1px var(--v-accent); }
 .v2 .cta:focus-visible { outline: 2px solid var(--v-accent); outline-offset: 3px; }
