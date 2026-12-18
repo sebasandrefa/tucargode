@@ -10,6 +10,7 @@ import { SceneHero, SceneStory, SceneDusseldorf, SceneTravesia, SceneVenezuela, 
 import { initSceneMotion, watchLayout } from './motion';
 import { introDone, markMotionReady, whenIdle } from './intro';
 import '@fontsource-variable/bricolage-grotesque/wght.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
 import './scenes.css';
 
 // Escenas 6–8: secciones con lógica ya validada (calculadora, tarifas, FAQ, formulario)
