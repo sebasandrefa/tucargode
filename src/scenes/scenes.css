@@ -72,9 +72,10 @@
   transition: transform 0.3s var(--v-ease-in), background-color 0.3s;
 }
 .v2 .cta--main { background: #b5403a; color: #fff; }
-.v2 .cta--main:hover { background: #9d342f; }
+@media (hover: hover) and (pointer: fine) { .v2 .cta--main:hover { background: #9d342f; } }
+.v2 .cta--main:active { background: #9d342f; }
 .v2 .cta--ghost { color: var(--v-text); box-shadow: inset 0 0 0 1px var(--v-line); }
-.v2 .cta--ghost:hover { box-shadow: inset 0 0 0 1px var(--v-accent); }
+@media (hover: hover) and (pointer: fine) { .v2 .cta--ghost:hover { box-shadow: inset 0 0 0 1px var(--v-accent); } }
 .v2 .cta:focus-visible { outline: 2px solid var(--v-accent); outline-offset: 3px; }
 
 /* ---- Escenas ---- */
@@ -530,3 +531,100 @@ html.box-live .box-slot__img { opacity: 0; }
 .scene__wedge svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .scene__wedge line { stroke: var(--v-accent); stroke-width: 2; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 6px rgba(1, 185, 255, 0.8)); }
 .scene__shade { position: absolute; inset: 0; background: #010a12; z-index: 4; pointer-events: none; opacity: 0; visibility: hidden; }
+
+/* =========================================================================
+   MÓVIL CINEMATOGRÁFICO (html.cine-m): las escenas se fijan a pantalla
+   completa como en escritorio, con composición vertical pensada para el
+   pulgar. Sin «reducir movimiento» (ese caso sigue apilado).
+   ========================================================================= */
+@media (max-width: 767px) {
+  html.cine-m .scene--story,
+  html.cine-m .scene--dus,
+  html.cine-m .scene--trav,
+  html.cine-m .scene--ven { padding-block: 0; height: 100svh; min-height: 0; }
+
+  /* Historia: caja arriba, un capítulo a la vez abajo */
+  html.cine-m .story__grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+    height: 100%;
+    gap: 8px;
+    padding-top: calc(var(--header-h, 64px) + 4px);
+    padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+  }
+  html.cine-m .story__box { order: -1; width: min(48vw, 210px); align-self: center; }
+  html.cine-m .story__beats { gap: 0; }
+  html.cine-m .story__beat { grid-area: 1 / 1; }
+  html.cine-m .story__progress { margin-bottom: 1.2rem; }
+  html.cine-m .story__ghost { font-size: 6.5rem; }
+  html.cine-m .scene--story .title { font-size: clamp(2rem, 9vw, 2.6rem); }
+  html.cine-m .scene--story .lead { font-size: 0.95rem; line-height: 1.5; }
+
+  /* Hero: la caja arriba a la derecha y el texto debajo, sin taparse */
+  html.cine-m .scene--hero {
+    align-items: flex-start;
+    padding-top: calc(var(--header-h, 64px) + min(46vw, 210px));
+    padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+  }
+  html.cine-m .hero__grid { min-height: 0; position: static; }
+  html.cine-m .scene--hero .hero__box { position: absolute; right: 2vw; top: calc(var(--header-h, 64px) - 4px); width: min(54vw, 240px); }
+  html.cine-m .v2 .scene--hero .display,
+  html.cine-m .scene--hero .display { font-size: clamp(2.8rem, 13vw, 4rem); }
+  html.cine-m .hero__copy { position: relative; z-index: 2; }
+  html.cine-m .hero__ctas { margin-top: 1.4rem; }
+  html.cine-m .hero__meta { display: none; }
+
+  /* Düsseldorf: título, pasos como barra de progreso y la caja en el escenario */
+  html.cine-m .dus__grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    height: 100%;
+    gap: 0;
+    padding-top: calc(var(--header-h, 64px) + 12px);
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+  html.cine-m .dus__copy .lead { display: none; }
+  html.cine-m .v2 .dus__copy .title--xl,
+  html.cine-m .dus__copy .title--xl { font-size: clamp(1.9rem, 8.4vw, 2.4rem); }
+  html.cine-m .dus__steps { grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 1rem; }
+  html.cine-m .dus__step { grid-template-columns: 1fr; padding: 10px 0 0; row-gap: 2px; }
+  html.cine-m .dus__step::before,
+  html.cine-m .dus__step::after { top: 0; bottom: auto; left: 0; right: 0; width: auto; height: 2px; }
+  html.cine-m .dus__step::after { transform: scaleX(var(--lit)); transform-origin: left; }
+  html.cine-m .dus__n { grid-row: auto; padding: 0; font-size: 0.68rem; }
+  html.cine-m .dus__t { font-size: 0.82rem; }
+  html.cine-m .dus__d { display: none; }
+  html.cine-m .dus__stage { display: grid; place-items: center; min-height: 0; height: 100%; }
+  html.cine-m .dus__box { width: min(58vw, 250px); align-self: center; }
+  html.cine-m .hud { position: absolute; }
+  html.cine-m .hud--dims { display: block; }
+  html.cine-m .hud--tag { display: block; font-size: 0.6rem; }
+  html.cine-m .hud--card,
+  html.cine-m .hud--seal { padding: 8px 10px; border-radius: 10px; }
+  html.cine-m .hud__k { font-size: 0.6rem; }
+  html.cine-m .hud__v { font-size: 0.78rem; }
+  html.cine-m .hud--weight { left: 0; top: 2%; }
+  html.cine-m .hud--formula { left: 0; bottom: 2%; max-width: 74%; }
+  html.cine-m .hud--seal { right: 0; top: 2%; max-width: 56%; }
+
+  /* Travesía: también en horizontal, foto a pantalla completa y texto abajo */
+  html.cine-m .scene--trav { display: block; }
+  html.cine-m .trav__track { flex-direction: row; width: max-content; height: 100%; }
+  html.cine-m .trav__panel { width: 100vw; height: 100%; min-height: 0; padding: 0; flex-direction: column; justify-content: flex-end; }
+  html.cine-m .trav__panel--intro { justify-content: center; }
+  html.cine-m .trav__media { position: absolute; inset: 0; height: auto; }
+  html.cine-m .trav__media::after { background: linear-gradient(0deg, var(--v-bg) 28%, rgba(2, 18, 31, 0.55) 55%, transparent 78%); }
+  html.cine-m .trav__inner { padding-block: 0 calc(96px + env(safe-area-inset-bottom, 0px)); height: auto; }
+  html.cine-m .trav__weeks { font-size: clamp(3.4rem, 16vw, 4.6rem); }
+  html.cine-m .trav__facts li { padding: 6px 12px; font-size: 0.8rem; }
+  html.cine-m .trav__box { width: 84px; height: 84px; margin-top: 1rem; }
+
+  /* Venezuela: la caja aterriza en el centro y la foto se abre desde ella */
+  html.cine-m .scene--ven { flex-direction: row; align-items: flex-end; justify-content: flex-start; }
+  html.cine-m .ven__media { position: absolute; inset: 0; height: auto; }
+  html.cine-m .ven__media::after { background: linear-gradient(0deg, var(--v-bg) 22%, rgba(2, 18, 31, 0.5) 50%, transparent 72%); }
+  html.cine-m .ven__grid { margin-top: 0; padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  html.cine-m .ven__box { display: block; left: 50%; top: 36%; width: min(56vw, 240px); }
+  html.cine-m .v2 .ven__copy .display,
+  html.cine-m .ven__copy .display { font-size: clamp(2.1rem, 9.6vw, 2.8rem); }
+}
