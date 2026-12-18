@@ -12,9 +12,9 @@
     box-shadow var(--transition-slow);
 }
 .header.is-scrolled {
-  background: rgba(4, 33, 58, 0.72);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  /* Fondo casi opaco en lugar de desenfoque: el blur sobre la caja 3D hace
+     que cada fotograma de scroll sea caro en gráficas integradas */
+  background: rgba(3, 24, 42, 0.94);
   border-bottom-color: rgba(255, 255, 255, 0.08);
   box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.45);
 }
