@@ -6,6 +6,7 @@
 import { gsap, ScrollTrigger, SplitText, MQ } from '../lib/gsap';
 import { boxState } from './box/boxState';
 import { formatInt } from '../utils/format';
+import { curtainOpen } from './intro';
 
 /** Títulos: palabras que suben desde una máscara. */
 function splitHeadings(root, { hero }) {
@@ -44,23 +45,61 @@ function heroIntro(root, delay) {
   const arc = root.querySelector('.hero__arc');
   if (!arc) return;
   gsap.set(arc, { strokeDasharray: 1, strokeDashoffset: 1 });
-  gsap
-    .timeline({ delay: delay + 0.2 })
-    .to(arc, { strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut' }, 0)
-    .from('.hero__node', { scale: 0, transformOrigin: '50% 50%', transformBox: 'fill-box', duration: 0.6, stagger: 1.6, ease: 'back.out(3)' }, 0.2)
-    .from('.hero__mer', { autoAlpha: 0, duration: 1.6 }, 0)
-    .from('.hero__meta > *', { autoAlpha: 0, y: 14, duration: 0.8, stagger: 0.12 }, 0.8)
+  // El hero espera a que se abra el telón de la intro (también si se acelera con un toque)
+  const tl = gsap
+    .timeline({ paused: true, delay })
+    // Título: cada línea sube desde su máscara (sin SplitText: el scroll mueve las líneas)
+    .from(root.querySelectorAll('.hl__in'), { yPercent: 115, duration: 1.1, stagger: 0.12, ease: 'expo.out' }, 0)
+    .to(arc, { strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut' }, 0.2)
+    .from('.hero__node', { scale: 0, transformOrigin: '50% 50%', transformBox: 'fill-box', duration: 0.6, stagger: 1.6, ease: 'back.out(3)' }, 0.4)
+    .from('.hero__mer', { autoAlpha: 0, duration: 1.6 }, 0.2)
+    .from('.hero__meta > *', { autoAlpha: 0, y: 14, duration: 0.8, stagger: 0.12 }, 1)
     .add(() => gsap.set(arc, { strokeDasharray: '0.012 0.012', strokeDashoffset: 0 }));
+  curtainOpen.then(() => tl.play());
 }
 
+/**
+ * Entrada al sitio: el hero se fija, el título se abre en dos, la caja viene
+ * al centro y crece hacia la cámara abriendo las solapas, y la pantalla se
+ * llena del color del cartón: salimos en la escena de papel kraft.
+ */
 function heroScroll(root) {
   const hero = root.querySelector('.scene--hero');
+  const q = gsap.utils.selector(hero);
+  const anchor = q('.hero__box')[0];
+  const iris = document.querySelector('.hero__iris');
+  const toCenter = (axis) => () => {
+    gsap.set(anchor, { x: 0, y: 0, scale: 1 });
+    const r = anchor.getBoundingClientRect();
+    return axis === 'x' ? innerWidth / 2 - (r.left + r.width / 2) : innerHeight / 2 - (r.top + r.height / 2);
+  };
   gsap
-    .timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } })
-    .to('.hero__copy', { yPercent: -18, autoAlpha: 0, ease: 'none' }, 0)
-    .to('.hero__route', { yPercent: -8, autoAlpha: 0.2, ease: 'none' }, 0)
-    .to('.hero__box', { yPercent: 25, scale: 0.85, ease: 'none' }, 0)
-    .to(boxState, { spin: 1.1, rotX: 0.5, ease: 'none' }, 0);
+    .timeline({
+      scrollTrigger: { trigger: hero, start: 'top top', end: '+=150%', pin: true, scrub: 0.8, invalidateOnRefresh: true },
+    })
+    .to(q('.hero__copy > :not(h1), .hero__meta, .hero__hint'), { autoAlpha: 0, y: -30, duration: 0.25, stagger: 0.03 }, 0)
+    .to(q('.hl--1'), { xPercent: -35, autoAlpha: 0, duration: 0.55, ease: 'power2.in' }, 0.05)
+    .to(q('.hl--2'), { xPercent: 35, autoAlpha: 0, duration: 0.55, ease: 'power2.in' }, 0.05)
+    .to(q('.hero__route'), { scale: 1.5, autoAlpha: 0, transformOrigin: '50% 50%', duration: 0.6 }, 0)
+    .to(q('.aurora'), { scale: 1.35, duration: 1 }, 0)
+    .to(anchor, { x: toCenter('x'), y: toCenter('y'), scale: 1.6, duration: 0.55, ease: 'power2.inOut' }, 0)
+    .to(boxState, { spin: 1.4, rotX: 0.62, duration: 0.6, ease: 'power2.inOut' }, 0)
+    .to(boxState, { open0: 1, duration: 0.3, ease: 'power2.out' }, 0.45)
+    .to(anchor, { scale: 6, duration: 0.45, ease: 'power3.in' }, 0.55)
+    .fromTo(iris, { scale: 0, autoAlpha: 1 }, { scale: 1, duration: 0.35, ease: 'power2.in', immediateRender: false }, 0.68)
+    .set(boxState, { open0: 0 }, 1.03)
+    // Ya dentro de la caja: el marcador del hero se retira y la caja pasa a la historia
+    .set(anchor, { scale: 0.001 }, 1.03)
+    // y el propio hero queda del color del cartón: el iris se disuelve sin costuras
+    .set(q('.aurora, .hero__route'), { autoAlpha: 0 }, 1.03)
+    .set(hero, { backgroundColor: '#ede3d1' }, 1.03);
+  // Al llegar la escena kraft, el iris se disuelve en ella (creado después del pin del hero)
+  gsap.fromTo(iris, { autoAlpha: 1 }, {
+    autoAlpha: 0,
+    ease: 'none',
+    immediateRender: false,
+    scrollTrigger: { trigger: '.scene--story', start: 'top bottom', end: 'top 35%', scrub: true },
+  });
 }
 
 function storyPin(root) {
@@ -198,13 +237,14 @@ function sceneTransitions(root, { angle }) {
     return getComputedStyle(root).backgroundColor;
   };
   gsap.utils.toArray('.scene', root).forEach((sec) => {
+    if (sec.classList.contains('scene--hero')) return; // el hero termina cubierto por el iris
     const shade = document.createElement('div');
     shade.className = 'scene__shade';
     sec.append(shade);
     made.push(shade);
     gsap.fromTo(shade, { autoAlpha: 0 }, { autoAlpha: 0.6, ease: 'none', scrollTrigger: { trigger: sec, start: 'bottom 75%', end: 'bottom top', scrub: true } });
 
-    if (sec.classList.contains('scene--hero')) return;
+    if (sec.classList.contains('scene--hero') || sec.classList.contains('scene--story')) return;
     const prev = (sec.parentElement.classList.contains('pin-spacer') ? sec.parentElement : sec).previousElementSibling;
     if (!prev) return;
     const wedge = document.createElement('div');

@@ -60,7 +60,7 @@ export default function SiteApp() {
   useEffect(() => {
     const offAnchors = initAnchorNavigation();
     initSmoothScroll();
-    const heroDelay = preloaderSeen() ? 0.15 : 1.95;
+    const heroDelay = preloaderSeen() ? 0.15 : 0.05;
     let undo = () => {};
     let alive = true;
     document.fonts.ready.then(() => {
@@ -85,6 +85,7 @@ export default function SiteApp() {
         <Preloader />
         <Header />
         <Box3D />
+        <div className="hero__iris" aria-hidden="true" />
         <main id="main" className="v2" ref={rootRef}>
           <SceneHero />
           <SceneStory />

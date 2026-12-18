@@ -39,8 +39,15 @@ export function SceneHero() {
           <p className="eyebrow" data-reveal>
             {siteConfig.legalName} · desde {siteConfig.foundedYear}
           </p>
-          <h1 id="hero-title" className="display" data-split="hero">
-            De Alemania <br />a <em>Venezuela.</em>
+          <h1 id="hero-title" className="display">
+            <span className="hl hl--1">
+              <span className="hl__in">De Alemania</span>
+            </span>{' '}
+            <span className="hl hl--2">
+              <span className="hl__in">
+                a <em>Venezuela.</em>
+              </span>
+            </span>
           </h1>
           <p className="lead" data-reveal>
             Tu carga, en buenas manos. Envíos aéreos y marítimos puerta a puerta.
