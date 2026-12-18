@@ -10,6 +10,9 @@ export const boxState = {
   spin: 0, // escena 1 (hero)
   turn: 0, // escena 2 (historia)
   open: 0, // escena 5 (llegada)
+  turn3: 0, // escena 3 (Düsseldorf)
+  open3: 0, // escena 3: reempaque
+  lift: 0, // desplazamiento vertical extra en px (escena 3: «pesamos»)
   tiltX: 0,
   tiltY: 0,
 };

@@ -84,14 +84,15 @@ export default function Box3D() {
         boxState.tiltY += (tilt.y - boxState.tiltY) * 0.06;
         const bob = Math.sin((performance.now() - t0) / 900) * Math.min(cur.s, 400) * 0.012;
 
-        const sig = [cur.x, cur.y + bob, cur.s, boxState.rotX, boxState.spin, boxState.turn, boxState.open, boxState.tiltX, boxState.tiltY]
+        const y = cur.y + bob + boxState.lift;
+        const sig = [cur.x, y, cur.s, boxState.rotX, boxState.spin, boxState.turn, boxState.turn3, boxState.open, boxState.open3, boxState.tiltX, boxState.tiltY]
           .map((n) => n.toFixed(3))
           .join();
         if (sig === last) return;
         last = sig;
         canvas.style.visibility = cur.s < 2 ? 'hidden' : 'visible';
         if (cur.s < 2) return;
-        stage.place(cur.x, cur.y + bob, cur.s, vw, vh);
+        stage.place(cur.x, y, cur.s, vw, vh);
         stage.render();
       };
       gsap.ticker.add(tick);
