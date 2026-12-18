@@ -25,7 +25,7 @@ export const preloaderSeen = () => {
 };
 
 /**
- * Apertura de película (≈5,5 s, solo la primera visita de la sesión):
+ * Apertura de película (≈9,5 s, solo la primera visita de la sesión):
  * créditos que entran por máscara (una caja · los km · en buenas manos), un
  * código de tiempo de cámara, la ruta Düsseldorf → Caracas dibujándose con
  * las coordenadas transformándose, y al final el logo: el telón se abre por
@@ -91,9 +91,9 @@ export default function Preloader({ onDone } = {}) {
 
       // Cada crédito tiene su tiempo: entra, se sostiene y sale antes del siguiente
       const credit = (sel, at, out) => {
-        tl.fromTo(q(`${sel} .pre__in`), { yPercent: 150 }, { yPercent: 0, duration: 0.5, ease: 'expo.out' }, at).to(
+        tl.fromTo(q(`${sel} .pre__in`), { yPercent: 150 }, { yPercent: 0, duration: 0.7, ease: 'expo.out' }, at).to(
           q(`${sel} .pre__in`),
-          { yPercent: -150, duration: 0.35, ease: 'expo.in' },
+          { yPercent: -150, duration: 0.45, ease: 'expo.in' },
           out,
         );
       };
@@ -109,10 +109,10 @@ export default function Preloader({ onDone } = {}) {
       tl.from(q('.pre__corner'), { autoAlpha: 0, scale: 1.4, duration: 0.6, stagger: 0.05, ease: 'expo.out' }, 0)
         .from(q('.pre__hud > *'), { autoAlpha: 0, y: 12, duration: 0.5, stagger: 0.08 }, 0.1)
         // La ruta se dibuja y las coordenadas viajan de Düsseldorf a Caracas
-        .to(q('.pre__route-line'), { strokeDashoffset: 0, duration: 4.1, ease: 'power2.inOut' }, 0.2)
+        .to(q('.pre__route-line'), { strokeDashoffset: 0, duration: 7.7, ease: 'power2.inOut' }, 0.2)
         .to(trip, {
           p: 1,
-          duration: 4.1,
+          duration: 7.7,
           ease: 'power2.inOut',
           onUpdate: () => {
             const lat = lat0 + (lat1 - lat0) * trip.p;
@@ -120,26 +120,26 @@ export default function Preloader({ onDone } = {}) {
             geo.textContent = coord([lng, lat]);
           },
         }, 0.2)
-        .fromTo(q('.pre__rail'), { xPercent: 0 }, { xPercent: 100, duration: 4.1, ease: 'power2.inOut' }, 0.2);
+        .fromTo(q('.pre__rail'), { xPercent: 0 }, { xPercent: 100, duration: 7.7, ease: 'power2.inOut' }, 0.2);
       // Créditos
-      credit('.pre__c1', 0.15, 0.8);
-      credit('.pre__c2', 1.05, 1.7);
-      tl.to(km, { v: KM, duration: 0.7, ease: 'power3.out', onUpdate: () => (kmEl.textContent = formatInt(Math.round(km.v))) }, 1.95);
-      credit('.pre__c3', 1.95, 2.7);
-      credit('.pre__c4', 2.95, 3.6);
+      credit('.pre__c1', 0.2, 1.5);
+      credit('.pre__c2', 1.85, 3.2);
+      tl.to(km, { v: KM, duration: 1.1, ease: 'power3.out', onUpdate: () => (kmEl.textContent = formatInt(Math.round(km.v))) }, 3.55);
+      credit('.pre__c3', 3.55, 5.0);
+      credit('.pre__c4', 5.35, 6.9);
       // El logo y el telón
-      tl.fromTo(q('.pre__disc'), { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.9, ease: 'expo.out' }, 3.95)
-        .fromTo(q('.pre__logo'), { scale: 1.5 }, { scale: 1, duration: 1.2, ease: 'expo.out' }, 3.95)
-        .to(q('.pre__ring'), { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut' }, 4.0)
-        .to(q('.pre__hud, .pre__route, .pre__corner, .pre__ring'), { autoAlpha: 0, duration: 0.35 }, 4.6)
+      tl.fromTo(q('.pre__disc'), { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1, ease: 'expo.out' }, 7.2)
+        .fromTo(q('.pre__logo'), { scale: 1.5 }, { scale: 1, duration: 1.4, ease: 'expo.out' }, 7.2)
+        .to(q('.pre__ring'), { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' }, 7.25)
+        .to(q('.pre__hud, .pre__route, .pre__corner, .pre__ring'), { autoAlpha: 0, duration: 0.4 }, 8.3)
         .add(() => {
           onDone?.();
           markCurtainOpen();
-        }, 4.7)
-        .add(() => fly(), 4.7)
-        .to(q('.pre__half--top'), { yPercent: -100, duration: 1, ease: 'expo.inOut' }, 4.7)
-        .to(q('.pre__half--bot'), { yPercent: 100, duration: 1, ease: 'expo.inOut' }, 4.7)
-        .to({}, { duration: 0.05 }, 5.7);
+        }, 8.4)
+        .add(() => fly(), 8.4)
+        .to(q('.pre__half--top'), { yPercent: -100, duration: 1.1, ease: 'expo.inOut' }, 8.4)
+        .to(q('.pre__half--bot'), { yPercent: 100, duration: 1.1, ease: 'expo.inOut' }, 8.4)
+        .to({}, { duration: 0.05 }, 9.5);
 
       // Un toque acelera la apertura
       const skip = () => tl.timeScale(3.5);
