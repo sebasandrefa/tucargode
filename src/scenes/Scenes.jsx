@@ -2,6 +2,14 @@ import { aboutTimeline, connectionStory, howItWorks } from '../data/content';
 import { rateZones, shippingModes } from '../data/shippingRates';
 import { siteConfig, whatsappLink } from '../config/siteConfig';
 import BoxSlot from './BoxSlot';
+import Flag from '../components/ui/Flag';
+import { distanceKm } from '../components/Globe/globeMath';
+import { formatInt } from '../utils/format';
+import { origin, destinations } from '../data/destinations';
+
+const caracas = destinations.find((d) => d.id === 'caracas');
+/** Distancia en línea recta Düsseldorf → Caracas (la misma que muestra el sitio actual). */
+const ROUTE_KM = Math.round(distanceKm(origin.coords, caracas.coords));
 
 const zone = rateZones.main;
 
@@ -141,37 +149,86 @@ export function SceneDusseldorf() {
   );
 }
 
-/** CENA 4 — Travesía: panel horizontal aéreo / marítimo. */
+/** CENA 4 — Travesía: la ruta se dibuja y la caja cruza por avión o por barco. */
 export function SceneTravesia() {
+  const { air, sea } = shippingModes;
   const panels = [
-    { id: 'air', label: 'Aéreo', weeks: zone.transitWeeks.air, transit: zone.transit.air, slot: 'avion-carga.webp' },
-    { id: 'sea', label: 'Marítimo', weeks: zone.transitWeeks.sea, transit: zone.transit.sea, slot: 'barco-carga.webp' },
+    {
+      id: 'air',
+      label: 'Aéreo',
+      weeks: zone.transitWeeks.air,
+      transit: zone.transit.air,
+      facts: [`Mínimo ${air.minBillableKg} kg`, `Hasta ${air.maxKg} kg por caja`, 'Sin envíos express'],
+      img: 'avion-carga',
+    },
+    {
+      id: 'sea',
+      label: 'Marítimo',
+      weeks: zone.transitWeeks.sea,
+      transit: zone.transit.sea,
+      facts: [`Desde ${sea.minBillableKg} kg`, 'Sin límite de peso si cabe en un palet', 'Cotización personalizada'],
+      img: 'barco-carga',
+    },
   ];
   return (
     <section className="scene scene--trav" id="envios" aria-labelledby="trav-title" data-pin="trav">
       <div className="trav__track">
         <div className="trav__panel trav__panel--intro">
-          <div className="wrap">
+          <div className="wrap trav__intro">
             <p className="eyebrow">{connectionStory[2].label}</p>
             <h2 id="trav-title" className="display display--md" data-split>
               Por avión o por barco.
             </h2>
-            <p className="lead">Cruzando el Atlántico, de Düsseldorf a tu ciudad.</p>
+            <div className="route" aria-label={`De ${origin.label} a ${caracas.label}: unos ${formatInt(ROUTE_KM)} km en línea recta`}>
+              <div className="route__line" aria-hidden="true">
+                <span className="route__fill" />
+                <span className="route__dot route__dot--a" />
+                <span className="route__dot route__dot--b" />
+                <span className="route__rail">
+                  <span className="route__box" data-box-anchor />
+                </span>
+              </div>
+              <div className="route__ends" aria-hidden="true">
+                <span>
+                  <Flag code="de" size={22} /> {origin.label}
+                </span>
+                <span>
+                  {caracas.label} <Flag code="ve" size={22} />
+                </span>
+              </div>
+              <p className="route__km" aria-hidden="true">
+                ≈ <span className="route__num">{formatInt(ROUTE_KM)}</span> km <span>en línea recta, cruzando el Atlántico</span>
+              </p>
+            </div>
           </div>
         </div>
         {panels.map((p) => (
-          <div className={`trav__panel trav__panel--${p.id}`} key={p.id}>
+          <div className={`trav__panel trav__panel--mode trav__panel--${p.id}`} key={p.id}>
+            <div className="trav__media" aria-hidden="true">
+              <img
+                src={`${import.meta.env.BASE_URL}travesia/${p.img}-1920.webp`}
+                srcSet={`${import.meta.env.BASE_URL}travesia/${p.img}-960.webp 960w, ${import.meta.env.BASE_URL}travesia/${p.img}-1920.webp 1920w`}
+                sizes="100vw"
+                alt=""
+                width="1920"
+                height="1080"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
             <div className="wrap trav__inner">
-              <div>
+              <div className="trav__copy">
                 <p className="eyebrow">{p.label}</p>
                 <p className="trav__weeks">
                   ≈ {String(p.weeks).replace('.', ',')} <span>semanas</span>
                 </p>
                 <p className="lead">{p.transit} a las ciudades principales.</p>
-              </div>
-              <div className="asset-slot" aria-hidden="true">
-                <span className="box-slot__file">{p.slot}</span>
-                <span className="box-slot__note">Imagen pendiente · la caja embarca aquí</span>
+                <ul className="trav__facts">
+                  {p.facts.map((f) => (
+                    <li key={f}>{f}</li>
+                  ))}
+                </ul>
+                <span className="trav__box" data-box-anchor aria-hidden="true" />
               </div>
             </div>
           </div>

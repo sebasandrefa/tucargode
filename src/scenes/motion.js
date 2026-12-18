@@ -5,6 +5,7 @@
  */
 import { gsap, ScrollTrigger, SplitText, MQ } from '../lib/gsap';
 import { boxState } from './box/boxState';
+import { formatInt } from '../utils/format';
 
 /** Títulos: palabras que suben desde una máscara. */
 function splitHeadings(root, { hero }) {
@@ -107,13 +108,32 @@ function dusPin(root) {
 
 function travHorizontal(root) {
   const sec = root.querySelector('[data-pin="trav"]');
-  const track = sec.querySelector('.trav__track');
+  const q = gsap.utils.selector(sec);
+  const track = q('.trav__track')[0];
+  const num = q('.route__num')[0];
+  const km = Number(num.textContent.replace(/\D/g, '')) || 0;
+  const count = { v: 0 };
   const dist = () => track.scrollWidth - window.innerWidth;
-  gsap.to(track, {
-    x: () => -dist(),
-    ease: 'none',
-    scrollTrigger: { trigger: sec, start: 'top top', end: () => `+=${dist()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true },
+  gsap.set(q('.route__fill'), { scaleX: 0 });
+  gsap.set(q('.route__box'), { left: '0%' });
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: sec,
+      start: 'top top',
+      end: () => `+=${dist() + window.innerHeight}`,
+      pin: true,
+      scrub: 0.6,
+      invalidateOnRefresh: true,
+    },
   });
+  // 1) La ruta se dibuja y la caja la recorre; los km cuentan
+  tl.to(q('.route__fill'), { scaleX: 1, ease: 'none', duration: 1 }, 0)
+    .to(q('.route__box'), { left: '100%', ease: 'none', duration: 1 }, 0)
+    .to(boxState, { travel: Math.PI * 2, ease: 'none', duration: 1 }, 0)
+    .to(count, { v: km, ease: 'none', duration: 1, onUpdate: () => (num.textContent = formatInt(Math.round(count.v))) }, 0)
+    // 2) Avión y barco pasan en horizontal
+    .to(track, { x: () => -dist(), ease: 'none', duration: 2 }, 1.1)
+    .fromTo(q('.trav__media img'), { xPercent: 6 }, { xPercent: -6, ease: 'none', duration: 2 }, 1.1);
 }
 
 function venReveal(root) {
