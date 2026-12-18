@@ -1,0 +1,1 @@
+import{a}from"./motion-DI7HsH1g.js";function r(e){const s=()=>typeof window<"u"?window.matchMedia(e).matches:!1,[o,c]=a.useState(s);return a.useEffect(()=>{const t=window.matchMedia(e),n=()=>c(t.matches);return n(),t.addEventListener("change",n),()=>t.removeEventListener("change",n)},[e]),o}const d=()=>r("(hover: hover) and (pointer: fine)");export{d as a,r as u};
