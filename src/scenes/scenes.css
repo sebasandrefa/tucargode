@@ -155,39 +155,90 @@ html.box-live .box-slot__img { opacity: 0; }
 .story__grid { display: grid; grid-template-columns: 1fr 0.8fr; gap: 48px; align-items: center; }
 .story__beats { list-style: none; padding: 0; margin: 0; display: grid; }
 .story__beat { grid-area: 1 / 1; }
+.story__progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-width: 320px; margin-bottom: 2.2rem; }
+.story__progress span { height: 2px; background: var(--v-line); overflow: hidden; }
+.story__progress i { display: block; height: 100%; background: var(--v-accent); transform-origin: left; }
+.story__beat { position: relative; }
+.story__ghost {
+  position: absolute;
+  left: -0.06em;
+  top: -0.42em;
+  z-index: -1;
+  font-family: var(--v-display);
+  font-weight: 800;
+  font-size: clamp(8rem, 4rem + 14vw, 20rem);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(1, 185, 255, 0.16);
+  pointer-events: none;
+  user-select: none;
+}
+.story__copy { position: relative; isolation: isolate; }
 .story__n { display: block; margin-bottom: 1rem; font: 600 0.85rem/1 ui-monospace, monospace; color: var(--v-accent); }
 
 /* CENA 3 — Düsseldorf */
-.dus__steps {
-  list-style: none;
-  padding: 0;
-  margin: 3rem 0 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-}
+.dus__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+.v2 .dus__copy .title--xl { font-size: clamp(2.4rem, 1rem + 4vw, 5.2rem); }
+.dus__steps { list-style: none; padding: 0; margin: 2.4rem 0 0; display: grid; gap: 4px; }
 .dus__step {
   --lit: 0;
   position: relative;
-  padding: 22px 20px;
-  border-top: 2px solid var(--v-line);
-  font-family: var(--v-display);
-  font-weight: 700;
-  font-size: clamp(1.2rem, 1rem + 0.8vw, 1.8rem);
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  column-gap: 12px;
+  padding: 14px 0 14px 18px;
   color: var(--v-muted);
 }
 .dus__step::before {
   content: '';
   position: absolute;
-  top: -2px;
   left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--v-accent);
-  transform: scaleX(var(--lit));
-  transform-origin: left;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: var(--v-line);
 }
-.dus__n { display: block; margin-bottom: 8px; font: 600 0.8rem/1 ui-monospace, monospace; color: var(--v-accent); }
+.dus__step::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: var(--v-accent);
+  transform: scaleY(var(--lit));
+  transform-origin: top;
+}
+.dus__n { grid-row: span 2; padding-top: 6px; font: 600 0.8rem/1 ui-monospace, monospace; color: var(--v-accent); }
+.dus__t { font-family: var(--v-display); font-weight: 700; font-size: clamp(1.3rem, 1rem + 1vw, 2rem); line-height: 1.1; }
+.dus__d { font-size: 0.95rem; color: var(--v-muted); }
+
+.dus__stage { position: relative; display: grid; place-items: center; min-height: 460px; }
+.dus__box { width: min(100%, 420px); }
+.hud { position: absolute; pointer-events: none; }
+.hud--dims { inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hud__line { fill: none; stroke: var(--v-accent); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-dasharray: 1; }
+.hud--tag { font: 600 0.75rem/1 ui-monospace, monospace; letter-spacing: 0.12em; text-transform: uppercase; color: var(--v-accent); }
+.hud--len { left: 50%; bottom: 0; translate: -50% 0; }
+.hud--hei { right: -2%; top: 50%; translate: 50% -50%; rotate: 90deg; }
+.hud--card,
+.hud--seal {
+  display: grid;
+  gap: 4px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(4, 33, 58, 0.82);
+  box-shadow: inset 0 0 0 1px var(--v-line);
+  backdrop-filter: blur(6px);
+}
+.hud--weight { left: 0; top: 6%; }
+.hud--formula { left: 0; bottom: 14%; }
+.hud--seal { right: 2%; top: 8%; background: var(--v-accent); color: var(--v-bg); box-shadow: none; transform-origin: center; }
+.hud__k { font: 600 0.72rem/1.2 ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
+.hud--card .hud__k { color: var(--v-accent); }
+.hud__v { font-weight: 700; font-size: 0.95rem; }
+.hud--seal .hud__k { font-size: 0.85rem; font-weight: 800; opacity: 1; }
 
 /* CENA 4 — Travesía (horizontal en escritorio) */
 .scene--trav { display: block; }
@@ -247,7 +298,10 @@ html.box-live .box-slot__img { opacity: 0; }
   .story__box { width: min(72%, 300px); }
   .story__beats { gap: 56px; }
   .story__beat { grid-area: auto; }
-  .dus__steps { grid-template-columns: repeat(2, 1fr); }
+  .dus__grid { grid-template-columns: 1fr; }
+  .dus__stage { min-height: 380px; }
+  .dus__box { width: min(78%, 320px); }
+  .story__ghost { font-size: 7rem; top: -0.3em; }
   .trav__track { flex-direction: column; width: 100%; height: auto; }
   .trav__panel { width: 100%; min-height: 100svh; padding-block: 72px; }
   .asset-slot { min-height: 220px; }
@@ -262,4 +316,14 @@ html.box-live .box-slot__img { opacity: 0; }
   .trav__track { flex-direction: column; width: 100%; height: auto; }
   .trav__panel { width: 100%; min-height: 100svh; }
   .v2 .cta { transition: none; }
+}
+
+/* Escena 3 sin pin (móvil o «reducir movimiento»): la caja y debajo las fichas, en columna */
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .dus__stage { display: flex; flex-direction: column; align-items: stretch; gap: 10px; min-height: 0; }
+  .dus__box { align-self: center; }
+  .hud { position: static; }
+  .hud--dims,
+  .hud--tag { display: none; }
+  .hud--seal { order: 3; }
 }

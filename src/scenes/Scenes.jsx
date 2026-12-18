@@ -1,5 +1,5 @@
 import { aboutTimeline, connectionStory, howItWorks } from '../data/content';
-import { rateZones } from '../data/shippingRates';
+import { rateZones, shippingModes } from '../data/shippingRates';
 import { siteConfig, whatsappLink } from '../config/siteConfig';
 import BoxSlot from './BoxSlot';
 
@@ -50,9 +50,19 @@ export function SceneStory() {
           <h2 id="story-title" className="visually-hidden">
             Nuestra historia
           </h2>
+          <div className="story__progress" aria-hidden="true">
+            {beats.map((b) => (
+              <span key={b.title}>
+                <i />
+              </span>
+            ))}
+          </div>
           <ol className="story__beats">
             {beats.map((b, i) => (
               <li className="story__beat" key={b.title}>
+                <span className="story__ghost" aria-hidden="true">
+                  0{i + 1}
+                </span>
                 <span className="story__n">0{i + 1} / 0{beats.length}</span>
                 <h3 className="title">{b.title}.</h3>
                 <p className="lead">{b.text}</p>
@@ -66,29 +76,66 @@ export function SceneStory() {
   );
 }
 
-/** CENA 3 — Düsseldorf: la caja se pesa, se mide y se sella. */
+/** CENA 3 — Düsseldorf: la caja se pesa, se mide, se reempaca y queda lista. */
 export function SceneDusseldorf() {
-  const steps = ['Pesamos', 'Medimos', 'Reempacamos', 'Consolidamos'];
+  const steps = [
+    { t: 'Pesamos', d: 'Peso real de tu caja en nuestro almacén.' },
+    { t: 'Medimos', d: 'Largo, ancho y alto para el peso volumétrico.' },
+    { t: 'Reempacamos', d: 'Reforzamos el embalaje si hace falta.' },
+    { t: 'Consolidamos', d: 'Unimos tus paquetes en un solo envío.' },
+  ];
+  const dhl = siteConfig.stats.find((x) => /DHL/.test(x.label));
   return (
     <section className="scene scene--dus" id="proceso" aria-labelledby="dus-title" data-pin="dus">
-      <div className="wrap">
-        <p className="eyebrow" data-reveal>
-          Düsseldorf · {howItWorks[0].title} y {howItWorks[1].title.toLowerCase()}
-        </p>
-        <h2 id="dus-title" className="title title--xl" data-split>
-          Tu carga empieza su viaje en Düsseldorf.
-        </h2>
-        <p className="lead" data-reveal>
-          {connectionStory[0].text} {connectionStory[1].text}
-        </p>
-        <ol className="dus__steps">
-          {steps.map((s, i) => (
-            <li className="dus__step" key={s}>
-              <span className="dus__n">0{i + 1}</span>
-              {s}
-            </li>
-          ))}
-        </ol>
+      <div className="wrap dus__grid">
+        <div className="dus__copy">
+          <p className="eyebrow" data-reveal>
+            Düsseldorf · {howItWorks[0].title} y {howItWorks[1].title.toLowerCase()}
+          </p>
+          <h2 id="dus-title" className="title title--xl" data-split>
+            Tu carga empieza su viaje en Düsseldorf.
+          </h2>
+          <p className="lead" data-reveal>
+            {connectionStory[0].text}
+          </p>
+          <ol className="dus__steps">
+            {steps.map((st, i) => (
+              <li className="dus__step" key={st.t}>
+                <span className="dus__n">0{i + 1}</span>
+                <span className="dus__t">{st.t}</span>
+                <span className="dus__d">{st.d}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="dus__stage">
+          <BoxSlot className="dus__box" />
+          <svg className="hud hud--dims" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path className="hud__line" pathLength="1" d="M14 92 H86 M14 89 V95 M86 89 V95" />
+            <path className="hud__line" pathLength="1" d="M94 24 V80 M91 24 H97 M91 80 H97" />
+          </svg>
+          <span className="hud hud--tag hud--len" aria-hidden="true">largo</span>
+          <span className="hud hud--tag hud--hei" aria-hidden="true">alto</span>
+          <div className="hud hud--card hud--weight">
+            <span className="hud__k">01 · Peso real</span>
+            <span className="hud__v">kg en báscula</span>
+          </div>
+          <div className="hud hud--card hud--formula">
+            <span className="hud__k">02 · Peso volumétrico aéreo</span>
+            <span className="hud__v">
+              largo × ancho × alto ÷ {shippingModes.air.volumetricDivisor.toLocaleString('es-ES')}
+            </span>
+          </div>
+          <div className="hud hud--seal">
+            <span className="hud__k">Listo para viajar</span>
+            {dhl && (
+              <span className="hud__v">
+                {dhl.prefix}
+                {dhl.value} {dhl.label.charAt(0).toLowerCase() + dhl.label.slice(1)}
+              </span>
+            )}
+          </div>
+        </div>
       </div>
     </section>
   );

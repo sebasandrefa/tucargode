@@ -51,27 +51,58 @@ function heroScroll(root) {
 function storyPin(root) {
   const sec = root.querySelector('[data-pin="story"]');
   const beats = gsap.utils.toArray('.story__beat', sec);
+  const fills = gsap.utils.toArray('.story__progress i', sec);
   gsap.set(beats.slice(1), { autoAlpha: 0, yPercent: 30 });
+  gsap.set(fills, { scaleX: 0 });
   const tl = gsap.timeline({
     scrollTrigger: { trigger: sec, start: 'top top', end: `+=${beats.length * 90}%`, pin: true, scrub: 0.6 },
   });
   beats.forEach((b, i) => {
+    tl.to(fills[i], { scaleX: 1, duration: 1, ease: 'none' }, i);
     if (!i) return;
     tl.to(beats[i - 1], { autoAlpha: 0, yPercent: -30, duration: 0.5 }, i)
       .to(b, { autoAlpha: 1, yPercent: 0, duration: 0.5 }, i + 0.2)
       .to(boxState, { turn: (Math.PI / 2) * i, duration: 0.7, ease: 'power2.inOut' }, i);
   });
-  tl.to({}, { duration: 0.6 });
+  tl.to({}, { duration: 0.3 });
 }
 
 function dusPin(root) {
   const sec = root.querySelector('[data-pin="dus"]');
-  const steps = gsap.utils.toArray('.dus__step', sec);
+  const q = gsap.utils.selector(sec);
+  const steps = q('.dus__step');
+  const huds = q('.hud');
+  gsap.set(huds, { autoAlpha: 0 });
+  gsap.set(q('.hud__line'), { strokeDashoffset: 1 });
+  const lit = (i) => tl.to(steps[i], { '--lit': 1, color: 'var(--v-text)', duration: 0.3 }, i);
+  const dim = (i) => tl.to(steps[i], { color: 'var(--v-muted)', duration: 0.3 }, i + 1);
   const tl = gsap.timeline({
-    scrollTrigger: { trigger: sec, start: 'top top', end: '+=160%', pin: true, scrub: 0.6 },
+    scrollTrigger: { trigger: sec, start: 'top top', end: '+=260%', pin: true, scrub: 0.6 },
   });
-  steps.forEach((s, i) => tl.to(s, { '--lit': 1, color: 'var(--v-text)', duration: 0.6 }, i * 0.7));
-  tl.to({}, { duration: 0.5 });
+  // 01 Pesamos: la caja baja a la báscula
+  lit(0);
+  tl.fromTo(boxState, { lift: -70 }, { lift: 0, duration: 0.6, ease: 'bounce.out', immediateRender: false }, 0)
+    .to(q('.hud--weight'), { autoAlpha: 1, y: 0, duration: 0.4 }, 0.3);
+  dim(0);
+  // 02 Medimos: líneas de cota y fórmula
+  lit(1);
+  tl.to(q('.hud--dims'), { autoAlpha: 1, duration: 0.1 }, 1)
+    .to(q('.hud__line'), { strokeDashoffset: 0, duration: 0.6, stagger: 0.15, ease: 'power2.inOut' }, 1)
+    .to(q('.hud--len, .hud--hei'), { autoAlpha: 1, duration: 0.3 }, 1.4)
+    .to(q('.hud--formula'), { autoAlpha: 1, duration: 0.4 }, 1.3)
+    .to(q('.hud--weight'), { autoAlpha: 0.35, duration: 0.3 }, 1.3);
+  dim(1);
+  // 03 Reempacamos: se abre, gira y se vuelve a cerrar
+  lit(2);
+  tl.to(q('.hud--dims, .hud--len, .hud--hei, .hud--weight, .hud--formula'), { autoAlpha: 0, duration: 0.3 }, 2)
+    .to(boxState, { open3: 0.75, duration: 0.35, ease: 'power2.out' }, 2)
+    .to(boxState, { turn3: Math.PI, duration: 0.6, ease: 'power2.inOut' }, 2.15)
+    .to(boxState, { open3: 0, duration: 0.35, ease: 'power2.in' }, 2.55);
+  dim(2);
+  // 04 Consolidamos: sello de «listo para viajar»
+  lit(3);
+  tl.fromTo(q('.hud--seal'), { autoAlpha: 0, scale: 1.3 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: 'back.out(2)' }, 3.1);
+  tl.to({}, { duration: 0.6 });
 }
 
 function travHorizontal(root) {
