@@ -183,6 +183,42 @@ function finalClose(root) {
   });
 }
 
+/**
+ * Transiciones entre escenas: la escena que entra trae un corte diagonal del
+ * color de la anterior (con una línea de luz) que se retrae al llegar, y la
+ * escena que se va se oscurece. Solo transform y opacity.
+ */
+function sceneTransitions(root, { angle }) {
+  const made = [];
+  const bgOf = (el) => {
+    for (let n = el; n; n = n.lastElementChild) {
+      const c = getComputedStyle(n).backgroundColor;
+      if (c && c !== 'transparent' && !c.endsWith(', 0)')) return c;
+    }
+    return getComputedStyle(root).backgroundColor;
+  };
+  gsap.utils.toArray('.scene', root).forEach((sec) => {
+    const shade = document.createElement('div');
+    shade.className = 'scene__shade';
+    sec.append(shade);
+    made.push(shade);
+    gsap.fromTo(shade, { autoAlpha: 0 }, { autoAlpha: 0.6, ease: 'none', scrollTrigger: { trigger: sec, start: 'bottom 75%', end: 'bottom top', scrub: true } });
+
+    if (sec.classList.contains('scene--hero')) return;
+    const prev = (sec.parentElement.classList.contains('pin-spacer') ? sec.parentElement : sec).previousElementSibling;
+    if (!prev) return;
+    const wedge = document.createElement('div');
+    wedge.className = 'scene__wedge';
+    wedge.style.setProperty('--wedge-bg', bgOf(prev.classList.contains('pin-spacer') ? prev.firstElementChild : prev));
+    wedge.style.setProperty('--wedge-h', `${angle}vh`);
+    wedge.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="100" x2="100" y2="0" /></svg>';
+    sec.append(wedge);
+    made.push(wedge);
+    gsap.fromTo(wedge, { scaleY: 1 }, { scaleY: 0, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top top', scrub: true } });
+  });
+  return () => made.forEach((el) => el.remove());
+}
+
 /** Arranca la coreografía; devuelve la función que la deshace. */
 export function initSceneMotion(root, { heroDelay = 0 } = {}) {
   const mm = gsap.matchMedia();
@@ -205,6 +241,7 @@ export function initSceneMotion(root, { heroDelay = 0 } = {}) {
       travHorizontal(root);
       venPin(root);
     }
+    return sceneTransitions(root, { angle: desktop ? 34 : 14 });
   });
   return () => mm.revert();
 }
