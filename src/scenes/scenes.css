@@ -300,46 +300,81 @@ html.box-live .box-slot__img { opacity: 0; }
 .lazy-zone { position: relative; }
 .lazy-fallback { min-height: 100vh; }
 
-/* Entrada: logo con máscara circular, nombre gigante y cortina partida */
+/* Entrada: apertura de película */
 .pre {
   position: fixed;
   inset: 0;
   z-index: 200;
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 28px;
-  color: var(--v-text);
+  color: #eef4fa;
   overflow: hidden;
+  cursor: progress;
+  font-family: var(--v-body);
 }
-.pre__half { position: absolute; left: 0; right: 0; height: 50.5%; background: var(--v-bg); }
-.pre__half--top { top: 0; }
-.pre__half--bot { bottom: 0; background: linear-gradient(180deg, var(--v-bg), #031a2e); }
-.pre__word {
+.pre::after { content: ''; position: absolute; inset: 0; background: url('/grain.png') repeat; background-size: 160px; pointer-events: none; }
+.pre__half { position: absolute; left: 0; right: 0; height: 50.5%; background: #02070d; }
+.pre__half--top { top: 0; background: radial-gradient(70% 90% at 50% 100%, rgba(1, 185, 255, 0.1), transparent 70%), #02070d; }
+.pre__half--bot { bottom: 0; background: radial-gradient(70% 90% at 50% 0%, rgba(1, 185, 255, 0.1), transparent 70%), #02070d; }
+
+/* Marco de cámara */
+.pre__corner { position: absolute; width: 22px; height: 22px; border: 0 solid rgba(238, 244, 250, 0.55); }
+.pre__corner--tl { top: 24px; left: 24px; border-top-width: 1.5px; border-left-width: 1.5px; }
+.pre__corner--tr { top: 24px; right: 24px; border-top-width: 1.5px; border-right-width: 1.5px; }
+.pre__corner--bl { bottom: 24px; left: 24px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+.pre__corner--br { bottom: 24px; right: 24px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+.pre__hud {
   position: absolute;
-  inset: 0;
+  left: 58px;
+  right: 58px;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-  font: 800 clamp(5rem, 22vw, 24rem)/1 var(--v-display);
-  letter-spacing: -0.06em;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(1, 185, 255, 0.22);
-  pointer-events: none;
-  white-space: nowrap;
+  justify-content: space-between;
+  gap: 12px;
+  font: 600 0.68rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(238, 244, 250, 0.7);
 }
-.pre__char { display: inline-block; will-change: transform; }
-.pre__mark { position: relative; width: clamp(120px, 16vw, 176px); aspect-ratio: 1; will-change: transform; }
-.pre__disc { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; box-shadow: 0 30px 80px -20px rgba(1, 185, 255, 0.45); will-change: transform; }
-.pre .pre__ringsvg { position: absolute; inset: -16px; width: calc(100% + 32px); height: calc(100% + 32px); max-width: none; transform: rotate(-90deg); overflow: visible; }
-.pre__track, .pre__ring { fill: none; stroke-width: 1; }
-.pre__track { stroke: rgba(1, 185, 255, 0.15); }
-.pre__ring { stroke: var(--v-accent); stroke-width: 1.6; stroke-linecap: round; }
+.pre__hud--top { top: 30px; }
+.pre__hud--bottom { bottom: 30px; }
+.pre__rec { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: #e5484d; animation: rec 1s steps(2, start) infinite; }
+@keyframes rec { to { visibility: hidden; } }
+.pre__tc { font-variant-numeric: tabular-nums; color: #eef4fa; }
+.pre__geo { color: #9fe6ff; font-variant-numeric: tabular-nums; }
+
+/* Créditos: cada línea entra por su máscara, en el centro */
+.pre__credits { position: absolute; inset: 0; display: grid; place-items: center; }
+.pre__credit { grid-area: 1 / 1; margin: 0; overflow: clip; overflow-clip-margin: 0.15em; padding: 0.06em 0.1em; text-align: center; }
+.pre__in { display: inline-block; will-change: transform; }
+.pre__c1 { font: 700 0.8rem/1 var(--v-body); letter-spacing: 0.4em; text-transform: uppercase; color: rgba(238, 244, 250, 0.75); }
+.pre__credit--big { font: 800 clamp(3rem, 11vw, 9rem)/0.95 var(--v-display); letter-spacing: -0.05em; }
+.pre__credit--big em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: #9fe6ff; }
+.pre__km-n { font-variant-numeric: tabular-nums; }
+
+.pre__mark { grid-area: 1 / 1; position: relative; width: clamp(120px, 16vw, 176px); aspect-ratio: 1; will-change: transform; }
+.pre__disc { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; box-shadow: 0 30px 80px -20px rgba(1, 185, 255, 0.45); opacity: 0; will-change: transform; }
 .pre__logo { display: block; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
-.pre__cap { position: relative; font: 600 0.75rem/1 var(--v-body); letter-spacing: 0.3em; text-transform: uppercase; color: var(--v-muted); }
-.pre__count { position: absolute; right: var(--v-gutter, 24px); bottom: 20px; font: 800 clamp(3.5rem, 10vw, 8rem)/0.8 var(--v-display); letter-spacing: -0.05em; color: var(--v-text); font-variant-numeric: tabular-nums; }
-.pre__count small { font-size: 0.3em; color: var(--v-accent); margin-left: 4px; }
+.pre .pre__ringsvg { position: absolute; inset: -16px; width: calc(100% + 32px); height: calc(100% + 32px); max-width: none; transform: rotate(-90deg); overflow: visible; }
+.pre__ring { fill: none; stroke: #01b9ff; stroke-width: 1.6; stroke-linecap: round; }
+
+/* La ruta: barra de progreso con sentido */
+.pre__route { position: absolute; left: 58px; right: 58px; bottom: 58px; height: 10px; }
+.pre .pre__route svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; }
+.pre__route-base { stroke: rgba(238, 244, 250, 0.14); stroke-width: 1; vector-effect: non-scaling-stroke; fill: none; }
+.pre__route-line { stroke: #01b9ff; stroke-width: 1.5; fill: none; }
+.pre__rail { position: absolute; inset: 0; will-change: transform; }
+.pre__dot { position: absolute; left: 0; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: #eef4fa; box-shadow: 0 0 0 5px rgba(1, 185, 255, 0.25), 0 0 18px rgba(1, 185, 255, 0.9); }
+
+@media (max-width: 767px) {
+  .pre__corner--tl, .pre__corner--tr { top: max(16px, env(safe-area-inset-top)); }
+  .pre__corner--bl, .pre__corner--br { bottom: max(16px, env(safe-area-inset-bottom)); }
+  .pre__corner--tl, .pre__corner--bl { left: 16px; }
+  .pre__corner--tr, .pre__corner--br { right: 16px; }
+  .pre__hud { left: 44px; right: 44px; font-size: 0.58rem; letter-spacing: 0.1em; }
+  .pre__hud--top { top: calc(max(16px, env(safe-area-inset-top)) + 5px); }
+  .pre__hud--bottom { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 5px); }
+  .pre__route { left: 44px; right: 44px; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 30px); }
+  .pre__credit--big { font-size: clamp(2.6rem, 13vw, 4rem); }
+  .pre__c1 { font-size: 0.7rem; letter-spacing: 0.32em; }
+}
 
 /* ---- Móvil y tablet: sin pin, apilado ---- */
 @media (max-width: 767px) {
@@ -740,3 +775,86 @@ body::after {
 .v2 .scene--final .cta:focus-visible { outline-color: #fff4ec; }
 
 @media (prefers-reduced-motion: reduce) { .aurora i { animation: none; } }
+
+/* =========================================================================
+   SECCIONES DEL MEDIO con la misma dirección de arte: ritmo noche / papel /
+   plano técnico. Papel kraft para leer (tarifas, por qué, contacto), plano
+   técnico para la herramienta (calculadora), noche con brillo para cifras.
+   ========================================================================= */
+/* Papel kraft */
+.v2 .lazy-zone .section.section:is(.rates, .faq, .contact) {
+  --v-bg: #ede3d1;
+  --v-bg-alt: #ede3d1;
+  --v-text: #17120d;
+  --v-muted: #574a3d;
+  --v-accent: #b3410d;
+  --v-line: rgba(23, 18, 13, 0.16);
+  --fg: var(--v-text);
+  --fg-muted: var(--v-muted);
+  --surface: rgba(23, 18, 13, 0.03);
+  --surface-2: rgba(23, 18, 13, 0.06);
+  --gray-950: #17120d;
+  --gray-700: #3d3229;
+  --gray-600: #574a3d;
+  --gray-500: #65574a;
+  --color-text: #17120d;
+  --color-text-secondary: #574a3d;
+  --color-text-muted: #65574a;
+  --color-border: rgba(23, 18, 13, 0.14);
+  --color-border-strong: rgba(23, 18, 13, 0.26);
+  --color-primary: #9c3a0b;
+  --color-primary-hover: #7f2f09;
+  --color-focus: #9c3a0b;
+  background: radial-gradient(80% 60% at 85% 0%, #f6efe2 0%, transparent 70%), var(--v-bg);
+  color: var(--v-text);
+}
+.v2 .lazy-zone .section.section:is(.rates, .faq, .contact) :is(.contact__address, .contact__chip, .contact__list, .rates__box, .rates__table-wrap, .faq__item, .faq__topic, .faq__search-input, .faq__search-clear, .faq__icon, .faq__empty) {
+  background: #f6efe2;
+  border-color: var(--v-line);
+  color: var(--v-text);
+}
+
+/* Plano técnico para la calculadora */
+.v2 .lazy-zone .section.section.calc {
+  --v-bg: #061a33;
+  --v-accent: #4fcfff;
+  --v-line: rgba(255, 255, 255, 0.14);
+  background-color: var(--v-bg);
+  background-image:
+    linear-gradient(rgba(159, 230, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(159, 230, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(159, 230, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(159, 230, 255, 0.025) 1px, transparent 1px);
+  background-size: 240px 240px, 240px 240px, 48px 48px, 48px 48px;
+}
+
+/* Noche con brillo: servicios, comparación, cifras y FAQ */
+.v2 .lazy-zone .section.section:is(.services, .comparison, .why) { --v-bg: #02070d; --v-bg-alt: #03101b; }
+.v2 .lazy-zone .section.section.services { background: radial-gradient(60% 50% at 100% 0%, rgba(1, 185, 255, 0.12), transparent 70%), #02070d; }
+.v2 .lazy-zone .section.section.comparison { background: #03101b; }
+.v2 .lazy-zone .section.section.why { background: radial-gradient(60% 50% at 100% 35%, rgba(1, 185, 255, 0.16), transparent 70%), #02070d; }
+.v2 .lazy-zone .stats { background: radial-gradient(50% 120% at 50% 50%, rgba(1, 185, 255, 0.14), transparent 70%), #02070d; }
+
+/* Entrada a la caja: iris del color del cartón que llena la pantalla */
+.hero__iris {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 170vmax;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ede3d1;
+  translate: -50% -50%;
+  transform: scale(0);
+  z-index: 4;
+  pointer-events: none;
+  visibility: hidden;
+}
+.hl { display: inline-block; overflow: clip; overflow-clip-margin: 0.2em; padding-bottom: 0.06em; will-change: transform; }
+.hl__in { display: inline-block; }
+@media (min-width: 768px) { .hl { display: block; } .hl--1 + .hl--2 { margin-top: 0; } }
+@media (max-width: 767px) { .hl { display: block; } }
+/* La caja 3D entra con un fundido cruzado con su foto (sin parpadeo) */
+.box3d { opacity: 0; transition: opacity 0.5s ease; }
+html.box-live .box3d { opacity: 1; }
+html.box-live .box-slot__img { transition: opacity 0.5s ease; }
