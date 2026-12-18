@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { LazyMotion, MotionConfig, domAnimation } from 'framer-motion';
 import Header from '../components/Header/Header';
 import WhatsAppButton from '../components/WhatsAppButton/WhatsAppButton';
@@ -8,6 +8,7 @@ import Preloader, { preloaderSeen } from './Preloader';
 import Box3D from './box/Box3D';
 import { SceneHero, SceneStory, SceneDusseldorf, SceneTravesia, SceneVenezuela, SceneFinal } from './Scenes';
 import { initSceneMotion, watchLayout } from './motion';
+import { introDone, markMotionReady, whenIdle } from './intro';
 import '@fontsource-variable/bricolage-grotesque/wght.css';
 import './scenes.css';
 
@@ -22,9 +23,38 @@ const FAQ = lazy(() => import('../components/FAQ/FAQ'));
 const Contact = lazy(() => import('../components/Contact/Contact'));
 const Footer = lazy(() => import('../components/Footer/Footer'));
 
+const BELOW = [
+  { key: 'servicios', id: 'servicios', C: Services },
+  { key: 'comparar', C: ShippingComparison },
+  { key: 'tarifas', id: 'tarifas', C: Rates },
+  { key: 'calculadora', id: 'calculadora', C: ShippingCalculator },
+  { key: 'stats', C: Stats },
+  { key: 'why', C: WhyTucargo },
+  { key: 'faq', id: 'faq', C: FAQ },
+  { key: 'contacto', id: 'contacto', C: Contact },
+];
+
 export default function SiteApp() {
   const rootRef = useRef(null);
   const lazyRef = useRef(null);
+  // Las secciones de abajo se montan después de la intro para no competir con ella
+  const [below, setBelow] = useState(0);
+  useEffect(() => {
+    let alive = true;
+    // Una sección por momento libre: nunca un bloque grande de trabajo
+    const next = () =>
+      whenIdle(() => {
+        if (!alive) return;
+        setBelow((n) => {
+          if (n + 1 < BELOW.length) next();
+          return n + 1;
+        });
+      }, 600);
+    introDone.then(next);
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   useEffect(() => {
     const offAnchors = initAnchorNavigation();
@@ -34,6 +64,7 @@ export default function SiteApp() {
     let alive = true;
     document.fonts.ready.then(() => {
       if (alive) undo = initSceneMotion(rootRef.current, { heroDelay });
+      markMotionReady();
     });
     const offLayout = watchLayout(lazyRef.current);
     return () => {
@@ -60,26 +91,18 @@ export default function SiteApp() {
           <SceneTravesia />
           <SceneVenezuela />
           <div className="lazy-zone" ref={lazyRef}>
-            <Suspense fallback={<div className="lazy-fallback" />}>
-              <div id="servicios">
-                <Services />
-              </div>
-              <ShippingComparison />
-              <div id="tarifas">
-                <Rates />
-              </div>
-              <div id="calculadora">
-                <ShippingCalculator />
-              </div>
-              <Stats />
-              <WhyTucargo />
-              <div id="faq">
-                <FAQ />
-              </div>
-              <div id="contacto">
-                <Contact />
-              </div>
-            </Suspense>
+            {BELOW.slice(0, below).map(({ key, id, C }) => (
+              <Suspense key={key} fallback={<div className="lazy-fallback" />}>
+                {id ? (
+                  <div id={id}>
+                    <C />
+                  </div>
+                ) : (
+                  <C />
+                )}
+              </Suspense>
+            ))}
+            {below < BELOW.length && <div className="lazy-fallback" />}
           </div>
           <SceneFinal />
           <Suspense fallback={null}>

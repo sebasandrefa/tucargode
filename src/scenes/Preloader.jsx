@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { gsap, useGSAP } from '../lib/gsap';
+import { markIntroDone, motionReady } from './intro';
 
 const KEY = 'tc-preloader-seen';
 export const preloaderSeen = () => {
@@ -24,6 +25,7 @@ export default function Preloader({ onDone } = {}) {
     () => {
       if (!show) {
         onDone?.();
+        setTimeout(markIntroDone, 1200);
         return;
       }
       const root = ref.current;
@@ -41,6 +43,7 @@ export default function Preloader({ onDone } = {}) {
         }
         if (target) gsap.set(target, { autoAlpha: 1 });
         root.remove();
+        markIntroDone();
       };
 
       // Vuelo del logo hasta el header (FLIP medido al momento de salir)
@@ -58,8 +61,8 @@ export default function Preloader({ onDone } = {}) {
       };
 
       gsap.set('.pre__ring', { strokeDasharray: 1, strokeDashoffset: 1 });
-      gsap
-        .timeline({ onComplete: finish })
+      const tl = gsap
+        .timeline({ paused: true, onComplete: finish })
         .from('.pre__char', { yPercent: 110, duration: 1, stagger: 0.05, ease: 'expo.out' }, 0)
         .to('.pre__ring', { strokeDashoffset: 0, duration: 1.7, ease: 'power2.inOut' }, 0)
         .to(count, { v: 100, duration: 1.7, ease: 'power2.inOut', onUpdate: () => (num.textContent = Math.round(count.v)) }, 0)
@@ -73,6 +76,16 @@ export default function Preloader({ onDone } = {}) {
         .to('.pre__half--top', { yPercent: -100, duration: 1, ease: 'expo.inOut' }, 2.0)
         .to('.pre__half--bot', { yPercent: 100, duration: 1, ease: 'expo.inOut' }, 2.0)
         .to({}, { duration: 0.05 }, 3.0);
+      // Arranca cuando las animaciones de scroll ya están medidas (sin tirones a mitad)
+      let started = false;
+      const go = () => {
+        if (started) return;
+        started = true;
+        requestAnimationFrame(() => tl.play());
+      };
+      motionReady.then(go);
+      const t = setTimeout(go, 1500);
+      return () => clearTimeout(t);
     },
     { scope: ref },
   );
