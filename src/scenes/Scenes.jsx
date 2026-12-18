@@ -12,12 +12,24 @@ const caracas = destinations.find((d) => d.id === 'caracas');
 const ROUTE_KM = Math.round(distanceKm(origin.coords, caracas.coords));
 
 const zone = rateZones.main;
+const coord = ([lng, lat]) => `${Math.abs(lat).toFixed(2)}° ${lat >= 0 ? 'N' : 'S'} · ${Math.abs(lng).toFixed(2)}° ${lng >= 0 ? 'E' : 'W'}`;
 
 /** CENA 1 — Hero: la caja aparece sobre la ruta. */
 export function SceneHero() {
   return (
     <section className="scene scene--hero" id="inicio" aria-labelledby="hero-title">
       <div className="hero__glow" aria-hidden="true" />
+      <svg className="hero__route" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <g className="hero__mer">
+          <ellipse cx="720" cy="980" rx="980" ry="620" />
+          <ellipse cx="720" cy="980" rx="700" ry="470" />
+          <ellipse cx="720" cy="980" rx="420" ry="320" />
+          <path d="M 720 360 L 720 800 M 240 420 L 240 800 M 1200 420 L 1200 800" />
+        </g>
+        <path className="hero__arc" pathLength="1" d="M 90 700 C 420 330, 1010 250, 1350 560" />
+        <g className="hero__node hero__node--a"><circle cx="90" cy="700" r="5" /><circle className="hero__ping" cx="90" cy="700" r="5" /></g>
+        <g className="hero__node hero__node--b"><circle cx="1350" cy="560" r="5" /><circle className="hero__ping" cx="1350" cy="560" r="5" /></g>
+      </svg>
       <div className="wrap hero__grid">
         <div className="hero__copy">
           <p className="eyebrow" data-reveal>
@@ -39,6 +51,15 @@ export function SceneHero() {
           </div>
         </div>
         <BoxSlot className="hero__box" eager />
+      </div>
+      <div className="wrap hero__meta" aria-hidden="true">
+        <span>
+          <b>{origin.label}</b> {coord(origin.coords)}
+        </span>
+        <span className="hero__meta-km">≈ {formatInt(ROUTE_KM)} km</span>
+        <span>
+          <b>{caracas.label}</b> {coord(caracas.coords)}
+        </span>
       </div>
       <p className="hero__hint" aria-hidden="true">
         Desliza
