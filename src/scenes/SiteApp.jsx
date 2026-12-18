@@ -5,6 +5,7 @@ import WhatsAppButton from '../components/WhatsAppButton/WhatsAppButton';
 import MobileActionBar from '../components/MobileActionBar/MobileActionBar';
 import { initAnchorNavigation, initSmoothScroll } from '../lib/scroll';
 import Preloader, { preloaderSeen } from './Preloader';
+import Box3D from './box/Box3D';
 import { SceneHero, SceneStory, SceneDusseldorf, SceneTravesia, SceneVenezuela } from './Scenes';
 import { initSceneMotion, watchLayout } from './motion';
 import '@fontsource-variable/bricolage-grotesque/wght.css';
@@ -50,6 +51,7 @@ export default function SiteApp() {
         </a>
         <Preloader />
         <Header />
+        <Box3D />
         <main id="main" className="v2" ref={rootRef}>
           <SceneHero />
           <SceneStory />

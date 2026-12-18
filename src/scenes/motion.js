@@ -4,6 +4,7 @@
  * (en este último solo hay fundidos, sin pin ni scrub).
  */
 import { gsap, ScrollTrigger, SplitText, MQ } from '../lib/gsap';
+import { boxState } from './box/boxState';
 
 /** Títulos: palabras que suben desde una máscara. */
 function splitHeadings(root, { hero }) {
@@ -43,7 +44,8 @@ function heroScroll(root) {
   gsap
     .timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } })
     .to('.hero__copy', { yPercent: -18, autoAlpha: 0, ease: 'none' }, 0)
-    .to('.hero__box', { yPercent: 30, rotate: 18, scale: 0.85, ease: 'none' }, 0);
+    .to('.hero__box', { yPercent: 25, scale: 0.85, ease: 'none' }, 0)
+    .to(boxState, { spin: 1.1, rotX: 0.5, ease: 'none' }, 0);
 }
 
 function storyPin(root) {
@@ -57,7 +59,7 @@ function storyPin(root) {
     if (!i) return;
     tl.to(beats[i - 1], { autoAlpha: 0, yPercent: -30, duration: 0.5 }, i)
       .to(b, { autoAlpha: 1, yPercent: 0, duration: 0.5 }, i + 0.2)
-      .to('.story__box', { rotate: 90 * i, duration: 0.7, ease: 'power2.inOut' }, i);
+      .to(boxState, { turn: (Math.PI / 2) * i, duration: 0.7, ease: 'power2.inOut' }, i);
   });
   tl.to({}, { duration: 0.6 });
 }

@@ -30,7 +30,7 @@ export function SceneHero() {
             </a>
           </div>
         </div>
-        <BoxSlot className="hero__box" note="Protagonista · flota y gira con el scroll" />
+        <BoxSlot className="hero__box" eager />
       </div>
       <p className="hero__hint" aria-hidden="true">
         Desliza
@@ -60,7 +60,7 @@ export function SceneStory() {
             ))}
           </ol>
         </div>
-        <BoxSlot className="story__box" note="Gira 90° con cada frase" />
+        <BoxSlot className="story__box" />
       </div>
     </section>
   );

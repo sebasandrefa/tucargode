@@ -1,15 +1,20 @@
 /**
- * Lugar reservado para el protagonista: la caja 3D (caja-carton.glb).
- * Mientras el modelo real no llegue se muestra este marcador identificado,
- * nunca un dibujo que la imite.
+ * Marcador de la caja protagonista. El canvas 3D (Box3D) vuela hasta aquí;
+ * mientras carga, o sin WebGL / con «reducir movimiento», se ve la foto fija
+ * de la misma caja 3D.
  */
-export default function BoxSlot({ note = 'Modelo 3D pendiente', className = '' }) {
+export default function BoxSlot({ className = '', eager = false }) {
   return (
-    <div className={`box-slot ${className}`} aria-hidden="true">
-      <div className="box-slot__frame">
-        <span className="box-slot__file">caja-carton.glb</span>
-        <span className="box-slot__note">{note}</span>
-      </div>
+    <div className={`box-slot ${className}`} data-box-anchor aria-hidden="true">
+      <img
+        className="box-slot__img"
+        src={`${import.meta.env.BASE_URL}box/caja-poster.webp`}
+        alt=""
+        width="600"
+        height="600"
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+      />
     </div>
   );
 }
