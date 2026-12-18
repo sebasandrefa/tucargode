@@ -136,13 +136,24 @@ function travHorizontal(root) {
     .fromTo(q('.trav__media img'), { xPercent: 6 }, { xPercent: -6, ease: 'none', duration: 2 }, 1.1);
 }
 
-function venReveal(root) {
-  const sec = root.querySelector('.scene--ven');
-  gsap.fromTo(
-    '.ven__reveal',
-    { clipPath: 'circle(8% at 50% 50%)' },
-    { clipPath: 'circle(75% at 50% 50%)', ease: 'none', scrollTrigger: { trigger: sec, start: 'top 80%', end: 'top top', scrub: true } },
-  );
+function venPin(root) {
+  const sec = root.querySelector('[data-pin="ven"]');
+  const q = gsap.utils.selector(sec);
+  gsap.set(q('.ven__copy > *'), { autoAlpha: 0, y: 40 });
+  gsap.set(q('.ven__media'), { clipPath: 'circle(0% at 62% 52%)' });
+  const tl = gsap.timeline({
+    scrollTrigger: { trigger: sec, start: 'top top', end: '+=240%', pin: true, scrub: 0.6 },
+  });
+  // 1) La caja baja y aterriza en la oscuridad
+  tl.fromTo(boxState, { drop: -280 }, { drop: 0, ease: 'bounce.out', duration: 0.7, immediateRender: false }, 0)
+    // 2) Abre las solapas
+    .to(boxState, { open: 1, ease: 'power2.out', duration: 0.4 }, 0.75)
+    // 3) La foto se abre desde la caja y la caja 3D se funde en la caja real
+    .to(q('.ven__media'), { clipPath: 'circle(130% at 62% 52%)', ease: 'power2.in', duration: 0.9 }, 1.15)
+    .to(q('.ven__box'), { scale: 0.001, ease: 'power2.in', duration: 0.4 }, 1.15)
+    // 4) Entra el mensaje
+    .to(q('.ven__copy > *'), { autoAlpha: 1, y: 0, stagger: 0.12, duration: 0.45 }, 1.85)
+    .to({}, { duration: 0.4 });
 }
 
 /** Arranca la coreografía; devuelve la función que la deshace. */
@@ -159,11 +170,11 @@ export function initSceneMotion(root, { heroDelay = 0 } = {}) {
     splitHeadings(root, { hero: { delay: heroDelay } });
     reveals(root, { y: mobile ? 24 : 48 });
     heroScroll(root);
-    venReveal(root);
     if (desktop) {
       storyPin(root);
       dusPin(root);
       travHorizontal(root);
+      venPin(root);
     }
   });
   return () => mm.revert();

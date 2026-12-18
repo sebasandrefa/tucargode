@@ -238,24 +238,35 @@ export function SceneTravesia() {
   );
 }
 
-/** CENA 5 — Venezuela: llegada y entrega. */
+/** CENA 5 — Venezuela: la caja aterriza, abre sus solapas y se convierte en la caja real de la foto. */
 export function SceneVenezuela() {
   return (
-    <section className="scene scene--ven" id="llegada" aria-labelledby="ven-title">
-      <div className="ven__reveal" aria-hidden="true">
-        <span className="box-slot__file">venezuela-llegada.webp</span>
-        <span className="box-slot__note">Imagen pendiente · se abre en círculo con el scroll</span>
+    <section className="scene scene--ven" id="llegada" aria-labelledby="ven-title" data-pin="ven">
+      <div className="ven__media" aria-hidden="true">
+        <img
+          src={`${import.meta.env.BASE_URL}travesia/venezuela-llegada-1920.webp`}
+          srcSet={`${import.meta.env.BASE_URL}travesia/venezuela-llegada-960.webp 960w, ${import.meta.env.BASE_URL}travesia/venezuela-llegada-1920.webp 1920w`}
+          sizes="100vw"
+          alt=""
+          width="1920"
+          height="1080"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
-      <div className="wrap ven__copy">
-        <p className="eyebrow" data-reveal>
-          {connectionStory[3].label} · {howItWorks[3].title}
-        </p>
-        <h2 id="ven-title" className="display display--md" data-split>
-          {connectionStory[4].text}
-        </h2>
-        <p className="lead" data-reveal>
-          {connectionStory[3].text}
-        </p>
+      <span className="ven__box" data-box-anchor aria-hidden="true" />
+      <div className="wrap ven__grid">
+        <div className="ven__copy">
+          <p className="eyebrow">
+            {connectionStory[3].label} · {howItWorks[3].title}
+          </p>
+          <h2 id="ven-title" className="display display--md">
+            {connectionStory[4].text}
+          </h2>
+          <p className="lead">
+            {connectionStory[3].text} {howItWorks[3].text}
+          </p>
+        </div>
       </div>
     </section>
   );
