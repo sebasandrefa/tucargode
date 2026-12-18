@@ -82,7 +82,7 @@ function dusPin(root) {
   });
   // 01 Pesamos: la caja baja a la báscula
   lit(0);
-  tl.fromTo(boxState, { lift: -70 }, { lift: 0, duration: 0.6, ease: 'bounce.out', immediateRender: false }, 0)
+  tl.set(boxState, { lift: -70 }, 0.001).to(boxState, { lift: 0, duration: 0.6, ease: 'bounce.out', immediateRender: false }, 0.001)
     .to(q('.hud--weight'), { autoAlpha: 1, y: 0, duration: 0.4 }, 0.3);
   dim(0);
   // 02 Medimos: líneas de cota y fórmula
@@ -145,7 +145,7 @@ function venPin(root) {
     scrollTrigger: { trigger: sec, start: 'top top', end: '+=240%', pin: true, scrub: 0.6 },
   });
   // 1) La caja baja y aterriza en la oscuridad
-  tl.fromTo(boxState, { drop: -280 }, { drop: 0, ease: 'bounce.out', duration: 0.7, immediateRender: false }, 0)
+  tl.set(boxState, { drop: -280 }, 0.001).to(boxState, { drop: 0, ease: 'bounce.out', duration: 0.7, immediateRender: false }, 0.001)
     // 2) Abre las solapas
     .to(boxState, { open: 1, ease: 'power2.out', duration: 0.4 }, 0.75)
     // 3) La foto se abre desde la caja y la caja 3D se funde en la caja real
