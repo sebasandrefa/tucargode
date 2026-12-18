@@ -329,13 +329,14 @@ html.box-live .box-slot__img { opacity: 0; }
   pointer-events: none;
   white-space: nowrap;
 }
-.pre__char { display: inline-block; }
+.pre__char { display: inline-block; will-change: transform; }
 .pre__mark { position: relative; width: clamp(120px, 16vw, 176px); aspect-ratio: 1; will-change: transform; }
-.pre__ringsvg { position: absolute; inset: -14px; width: calc(100% + 28px); height: calc(100% + 28px); transform: rotate(-90deg); }
+.pre__disc { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; box-shadow: 0 30px 80px -20px rgba(1, 185, 255, 0.45); will-change: transform; }
+.pre .pre__ringsvg { position: absolute; inset: -16px; width: calc(100% + 32px); height: calc(100% + 32px); max-width: none; transform: rotate(-90deg); overflow: visible; }
 .pre__track, .pre__ring { fill: none; stroke-width: 1; }
 .pre__track { stroke: rgba(1, 185, 255, 0.15); }
 .pre__ring { stroke: var(--v-accent); stroke-width: 1.6; stroke-linecap: round; }
-.pre__logo { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; box-shadow: 0 30px 80px -20px rgba(1, 185, 255, 0.45); }
+.pre__logo { display: block; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
 .pre__cap { position: relative; font: 600 0.75rem/1 var(--v-body); letter-spacing: 0.3em; text-transform: uppercase; color: var(--v-muted); }
 .pre__count { position: absolute; right: var(--v-gutter, 24px); bottom: 20px; font: 800 clamp(3.5rem, 10vw, 8rem)/0.8 var(--v-display); letter-spacing: -0.05em; color: var(--v-text); font-variant-numeric: tabular-nums; }
 .pre__count small { font-size: 0.3em; color: var(--v-accent); margin-left: 4px; }
