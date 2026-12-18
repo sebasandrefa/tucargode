@@ -14,6 +14,7 @@ export default function BoxSlot({ className = '', eager = false }) {
         height="600"
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
+        fetchPriority={eager ? 'high' : 'auto'}
       />
     </div>
   );
