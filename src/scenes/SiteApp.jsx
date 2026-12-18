@@ -29,7 +29,7 @@ export default function SiteApp() {
   useEffect(() => {
     const offAnchors = initAnchorNavigation();
     initSmoothScroll();
-    const heroDelay = preloaderSeen() ? 0.15 : 1.45;
+    const heroDelay = preloaderSeen() ? 0.15 : 1.95;
     let undo = () => {};
     let alive = true;
     document.fonts.ready.then(() => {
