@@ -1,4 +1,4 @@
-import{c}from"./index-Dayu2FIn.js";/**
+import{c}from"./index-D2pFm6sS.js";/**
  * @license lucide-react v1.52.0 - ISC
  *
  * This source code is licensed under the ISC license.
