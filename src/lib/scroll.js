@@ -1,15 +1,13 @@
 /**
  * Scroll del sitio:
- * - Desplazamiento suave con inercia (Lenis) en escritorio (ratón y pantalla ancha),
- *   también con «reducir movimiento» activo: sin él, la rueda avanza a saltos y las
- *   capas con parallax (que se calculan en JS) van un cuadro por detrás y «tiemblan».
- *   Lenis se ejecuta dentro del bucle de cuadros de Framer Motion, así el scroll y
- *   las transformaciones que dependen de él se actualizan en el mismo cuadro.
- *   En móvil y tablet se mantiene el scroll nativo.
+ * - Desplazamiento suave (Lenis) en escritorio sin «reducir movimiento».
+ *   Lenis avanza dentro del ticker de GSAP y avisa a ScrollTrigger en el mismo
+ *   cuadro: un único bucle, sin temblores en las escenas fijadas (pin).
+ * - En móvil, tablet y con «reducir movimiento» se usa el scroll nativo.
  * - Navegación por anclas que garantiza que las secciones diferidas estén
  *   montadas antes de calcular la posición.
  */
-import { frame } from 'framer-motion';
+import { gsap, ScrollTrigger } from './gsap';
 import { DESKTOP_MOTION_QUERY } from '../hooks/useMotionPreference';
 
 export const MOUNT_ALL_EVENT = 'tucargo:mount-all';
@@ -26,15 +24,10 @@ export async function initSmoothScroll() {
   if (!window.matchMedia(DESKTOP_MOTION_QUERY).matches || lenis) return null;
   const { default: Lenis } = await import('lenis');
   if (lenis) return lenis;
-  lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1, smoothWheel: true, syncTouch: false });
-  // Un único bucle: Lenis mueve el scroll en el primer paso («setup») del frameloop
-  // de Framer y avisa en el acto, así useScroll mide y las capas se pintan en ese
-  // mismo cuadro (sin el evento nativo llegarían un cuadro tarde y «temblarían»).
-  const tick = ({ timestamp }) => lenis?.raf(timestamp);
-  frame.setup(tick, true);
-  lenis.on('scroll', (l) => {
-    if (l.isScrolling === 'smooth') window.dispatchEvent(new Event('scroll'));
-  });
+  lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1, smoothWheel: true, syncTouch: false, autoRaf: false });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis?.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
   if (lockCount > 0) lenis.stop();
   return lenis;
 }
