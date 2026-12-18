@@ -271,3 +271,33 @@ export function SceneVenezuela() {
     </section>
   );
 }
+
+/** CENA 8 — Cierre: la caja se vuelve a cerrar junto a la llamada a la acción. */
+export function SceneFinal() {
+  return (
+    <section className="scene scene--final" aria-labelledby="final-title">
+      <div className="wrap final__grid">
+        <div>
+          <p className="eyebrow" data-reveal>
+            {siteConfig.legalName}
+          </p>
+          <h2 id="final-title" className="display display--md" data-split>
+            ¿Enviamos tu próxima caja?
+          </h2>
+          <p className="lead" data-reveal>
+            Escríbenos por WhatsApp y te ayudamos con tu envío de lunes a sábado.
+          </p>
+          <div className="hero__ctas" data-reveal>
+            <a className="cta cta--main" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+              Escribir por WhatsApp
+            </a>
+            <a className="cta cta--ghost" href="#calculadora">
+              Calcular mi envío
+            </a>
+          </div>
+        </div>
+        <BoxSlot className="final__box" />
+      </div>
+    </section>
+  );
+}

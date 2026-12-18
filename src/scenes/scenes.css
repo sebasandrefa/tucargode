@@ -368,3 +368,82 @@ html.box-live .box-slot__img { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   .ven__box { display: none; }
 }
+
+/* ===== Escenas 6–8: secciones reutilizadas con el sistema visual v2 ===== */
+.v2 .lazy-zone .section.theme-light,
+.v2 .lazy-zone .section.theme-white,
+.v2 .lazy-zone .section.theme-dark {
+  --fg: var(--v-text);
+  --fg-muted: var(--v-muted);
+  --surface: rgba(234, 244, 250, 0.04);
+  --surface-2: rgba(234, 244, 250, 0.07);
+  --line: var(--v-line);
+  --color-focus: var(--v-accent);
+  background: var(--v-bg);
+  color: var(--fg);
+}
+.v2 .lazy-zone > div:nth-child(even) > .section,
+.v2 .lazy-zone > .section:nth-child(even) { background: var(--v-bg-alt); }
+.v2 .lazy-zone .section h2 {
+  font-family: var(--v-display);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  color: var(--v-text);
+}
+.v2 .lazy-zone .eyebrow { color: var(--v-accent); }
+
+/* Tarjetas que tenían fondo blanco fijo → superficie oscura (los formularios siguen claros) */
+.v2 .lazy-zone :is(.contact__address, .contact__chip, .contact__list, .faq__empty, .faq__icon, .faq__item, .faq__search-clear, .faq__search-input, .faq__topic, .rates__box, .rates__table-wrap, .service-card, .services__footer, .assistant__option, .mode-card, .mode-card--sea .mode-card__icon) {
+  background: #072640;
+  border-color: var(--v-line);
+  color: var(--v-text);
+}
+.v2 .lazy-zone .faq__search-input::placeholder { color: var(--v-muted); }
+
+/* Textos grises fijos → tonos claros; los formularios (.theme-white) recuperan los originales */
+.v2 .lazy-zone .section {
+  --gray-950: var(--v-text);
+  --gray-700: #c3d6e3;
+  --gray-600: var(--v-muted);
+  --gray-500: var(--v-muted);
+  --color-text: var(--v-text);
+  --color-text-secondary: var(--v-muted);
+  --color-text-muted: var(--v-muted);
+  --color-border: var(--v-line);
+  --color-border-strong: rgba(234, 244, 250, 0.22);
+  --color-primary: #35c6ff; /* enlaces y cifras legibles sobre fondo oscuro */
+  --color-primary-hover: #7fd6f8;
+}
+.v2 .lazy-zone .section .theme-white {
+  --gray-950: #111827;
+  --gray-700: #374151;
+  --gray-600: #4b5563;
+  --gray-500: #6b7280;
+  --color-text: #111827;
+  --color-text-secondary: #4b5563;
+  --color-text-muted: #6b7280;
+  --color-border: #dce8ef;
+  --color-border-strong: #c9dae5;
+  --color-primary: #0077a8;
+  --color-primary-hover: #00699a;
+}
+
+/* Fondos con el azul claro: texto oscuro para mantener el contraste (AA) */
+.v2 .lazy-zone .section :is(.btn--primary, .mode-card__icon, .is-open .faq__icon, .faq__topic.is-active) {
+  color: var(--v-bg);
+}
+.v2 .lazy-zone .section .mode-card--sea .mode-card__icon { color: var(--color-primary); }
+@media (hover: hover) {
+  .v2 .lazy-zone .section .service-card:hover .service-card__icon { color: var(--v-bg); }
+}
+.v2 .lazy-zone .section .theme-white .btn--primary { color: #fff; }
+
+/* CENA 8 — Cierre */
+.scene--final { background: var(--v-bg-alt); min-height: 80vh; }
+.final__grid { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 40px; align-items: center; }
+.final__box { width: min(100%, 360px); }
+@media (max-width: 767px) {
+  .final__grid { grid-template-columns: 1fr; }
+  .final__box { width: min(70%, 260px); }
+}

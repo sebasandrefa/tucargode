@@ -156,6 +156,19 @@ function venPin(root) {
     .to({}, { duration: 0.4 });
 }
 
+/** Cierre: la caja vuelve a cerrarse al llegar a la llamada final. */
+function finalClose(root) {
+  const sec = root.querySelector('.scene--final');
+  if (!sec) return;
+  gsap.to(boxState, {
+    open: 0,
+    turn: '+=' + Math.PI / 2,
+    duration: 1.2,
+    ease: 'power2.inOut',
+    scrollTrigger: { trigger: sec, start: 'top 70%', toggleActions: 'play none none reverse' },
+  });
+}
+
 /** Arranca la coreografía; devuelve la función que la deshace. */
 export function initSceneMotion(root, { heroDelay = 0 } = {}) {
   const mm = gsap.matchMedia();
@@ -170,6 +183,7 @@ export function initSceneMotion(root, { heroDelay = 0 } = {}) {
     splitHeadings(root, { hero: { delay: heroDelay } });
     reveals(root, { y: mobile ? 24 : 48 });
     heroScroll(root);
+    finalClose(root);
     if (desktop) {
       storyPin(root);
       dusPin(root);
