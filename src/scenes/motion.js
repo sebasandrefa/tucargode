@@ -150,11 +150,11 @@ function travHorizontal(root) {
     .fromTo(q('.trav__media img'), { xPercent: 6 }, { xPercent: -6, ease: 'none', duration: 2 }, 1.1);
 }
 
-function venPin(root) {
+function venPin(root, { at = '62% 52%' } = {}) {
   const sec = root.querySelector('[data-pin="ven"]');
   const q = gsap.utils.selector(sec);
   gsap.set(q('.ven__copy > *'), { autoAlpha: 0, y: 40 });
-  gsap.set(q('.ven__media'), { clipPath: 'circle(0% at 62% 52%)' });
+  gsap.set(q('.ven__media'), { clipPath: `circle(0% at ${at})` });
   const tl = gsap.timeline({
     scrollTrigger: { trigger: sec, start: 'top top', end: '+=240%', pin: true, scrub: 0.6 },
   });
@@ -163,7 +163,7 @@ function venPin(root) {
     // 2) Abre las solapas
     .to(boxState, { open: 1, ease: 'power2.out', duration: 0.4 }, 0.75)
     // 3) La foto se abre desde la caja y la caja 3D se funde en la caja real
-    .to(q('.ven__media'), { clipPath: 'circle(130% at 62% 52%)', ease: 'power2.in', duration: 0.9 }, 1.15)
+    .to(q('.ven__media'), { clipPath: `circle(130% at ${at})`, ease: 'power2.in', duration: 0.9 }, 1.15)
     .to(q('.ven__box'), { scale: 0.001, ease: 'power2.in', duration: 0.4 }, 1.15)
     // 4) Entra el mensaje
     .to(q('.ven__copy > *'), { autoAlpha: 1, y: 0, stagger: 0.12, duration: 0.45 }, 1.85)
@@ -235,13 +235,19 @@ export function initSceneMotion(root, { heroDelay = 0 } = {}) {
     heroIntro(root, heroDelay);
     heroScroll(root);
     finalClose(root);
-    if (desktop) {
-      storyPin(root);
-      dusPin(root);
-      travHorizontal(root);
-      venPin(root);
-    }
-    return sceneTransitions(root, { angle: desktop ? 34 : 14 });
+    // Las mismas escenas fijadas en escritorio y en móvil (con su propio layout: html.cine-m)
+    const html = document.documentElement;
+    html.classList.toggle('cine-m', Boolean(mobile));
+    if (mobile) ScrollTrigger.refresh();
+    storyPin(root);
+    dusPin(root);
+    travHorizontal(root);
+    venPin(root, { at: desktop ? '62% 52%' : '50% 36%' });
+    const undoTransitions = sceneTransitions(root, { angle: desktop ? 34 : 14 });
+    return () => {
+      undoTransitions();
+      html.classList.remove('cine-m');
+    };
   });
   return () => mm.revert();
 }

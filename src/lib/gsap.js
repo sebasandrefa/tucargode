@@ -5,6 +5,8 @@ import { SplitText } from 'gsap/SplitText';
 import { useGSAP } from '@gsap/react';
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
+// En móvil la barra del navegador cambia la altura al hacer scroll: no recalcular por eso
+ScrollTrigger.config({ ignoreMobileResize: true });
 gsap.defaults({ ease: 'power3.out', duration: 1 });
 
 /** Condiciones de gsap.matchMedia(): escritorio, móvil y «reducir movimiento». */
