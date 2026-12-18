@@ -300,7 +300,7 @@ html.box-live .box-slot__img { opacity: 0; }
 .lazy-zone { position: relative; }
 .lazy-fallback { min-height: 100vh; }
 
-/* Entrada */
+/* Entrada: logo con máscara circular, nombre gigante y cortina partida */
 .pre {
   position: fixed;
   inset: 0;
@@ -308,11 +308,37 @@ html.box-live .box-slot__img { opacity: 0; }
   display: grid;
   place-items: center;
   align-content: center;
-  gap: 24px;
-  background: var(--v-bg);
+  gap: 28px;
   color: var(--v-text);
+  overflow: hidden;
 }
-.pre__count { font: 700 0.9rem/1 ui-monospace, monospace; letter-spacing: 0.1em; color: var(--v-accent); }
+.pre__half { position: absolute; left: 0; right: 0; height: 50.5%; background: var(--v-bg); }
+.pre__half--top { top: 0; }
+.pre__half--bot { bottom: 0; background: linear-gradient(180deg, var(--v-bg), #031a2e); }
+.pre__word {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font: 800 clamp(5rem, 22vw, 24rem)/1 var(--v-display);
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(1, 185, 255, 0.22);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.pre__char { display: inline-block; }
+.pre__mark { position: relative; width: clamp(120px, 16vw, 176px); aspect-ratio: 1; will-change: transform; }
+.pre__ringsvg { position: absolute; inset: -14px; width: calc(100% + 28px); height: calc(100% + 28px); transform: rotate(-90deg); }
+.pre__track, .pre__ring { fill: none; stroke-width: 1; }
+.pre__track { stroke: rgba(1, 185, 255, 0.15); }
+.pre__ring { stroke: var(--v-accent); stroke-width: 1.6; stroke-linecap: round; }
+.pre__logo { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; box-shadow: 0 30px 80px -20px rgba(1, 185, 255, 0.45); }
+.pre__cap { position: relative; font: 600 0.75rem/1 var(--v-body); letter-spacing: 0.3em; text-transform: uppercase; color: var(--v-muted); }
+.pre__count { position: absolute; right: var(--v-gutter, 24px); bottom: 20px; font: 800 clamp(3.5rem, 10vw, 8rem)/0.8 var(--v-display); letter-spacing: -0.05em; color: var(--v-text); font-variant-numeric: tabular-nums; }
+.pre__count small { font-size: 0.3em; color: var(--v-accent); margin-left: 4px; }
 
 /* ---- Móvil y tablet: sin pin, apilado ---- */
 @media (max-width: 767px) {
