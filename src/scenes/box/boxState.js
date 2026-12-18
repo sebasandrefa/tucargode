@@ -12,6 +12,7 @@ export const boxState = {
   open: 0, // escena 5 (llegada)
   turn3: 0, // escena 3 (Düsseldorf)
   travel: 0, // escena 4 (travesía)
+  drop: 0, // escena 5: px de caída antes de aterrizar
   open3: 0, // escena 3: reempaque
   lift: 0, // desplazamiento vertical extra en px (escena 3: «pesamos»)
   tiltX: 0,

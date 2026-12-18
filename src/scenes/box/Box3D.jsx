@@ -84,7 +84,7 @@ export default function Box3D() {
         boxState.tiltY += (tilt.y - boxState.tiltY) * 0.06;
         const bob = Math.sin((performance.now() - t0) / 900) * Math.min(cur.s, 400) * 0.012;
 
-        const y = cur.y + bob + boxState.lift;
+        const y = cur.y + bob + boxState.lift + boxState.drop;
         const sig = [cur.x, y, cur.s, boxState.rotX, boxState.spin, boxState.turn, boxState.turn3, boxState.travel, boxState.open, boxState.open3, boxState.tiltX, boxState.tiltY]
           .map((n) => n.toFixed(3))
           .join();
