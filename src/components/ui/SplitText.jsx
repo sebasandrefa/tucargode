@@ -16,7 +16,7 @@ export default function SplitText({ text, as = 'span', id, className, delay = 0,
     return (
       <Tag id={id} className={className}>
         {lines.map((line, i) => (
-          <span key={i} className="split-line">
+          <span key={i} className="split-line" style={{ display: 'block' }}>
             {line}
           </span>
         ))}
