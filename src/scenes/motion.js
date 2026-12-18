@@ -40,11 +40,25 @@ function reveals(root, { y }) {
   });
 }
 
+function heroIntro(root, delay) {
+  const arc = root.querySelector('.hero__arc');
+  if (!arc) return;
+  gsap.set(arc, { strokeDasharray: 1, strokeDashoffset: 1 });
+  gsap
+    .timeline({ delay: delay + 0.2 })
+    .to(arc, { strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut' }, 0)
+    .from('.hero__node', { scale: 0, transformOrigin: '50% 50%', transformBox: 'fill-box', duration: 0.6, stagger: 1.6, ease: 'back.out(3)' }, 0.2)
+    .from('.hero__mer', { autoAlpha: 0, duration: 1.6 }, 0)
+    .from('.hero__meta > *', { autoAlpha: 0, y: 14, duration: 0.8, stagger: 0.12 }, 0.8)
+    .add(() => gsap.set(arc, { strokeDasharray: '0.012 0.012', strokeDashoffset: 0 }));
+}
+
 function heroScroll(root) {
   const hero = root.querySelector('.scene--hero');
   gsap
     .timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } })
     .to('.hero__copy', { yPercent: -18, autoAlpha: 0, ease: 'none' }, 0)
+    .to('.hero__route', { yPercent: -8, autoAlpha: 0.2, ease: 'none' }, 0)
     .to('.hero__box', { yPercent: 25, scale: 0.85, ease: 'none' }, 0)
     .to(boxState, { spin: 1.1, rotX: 0.5, ease: 'none' }, 0);
 }
@@ -182,6 +196,7 @@ export function initSceneMotion(root, { heroDelay = 0 } = {}) {
     }
     splitHeadings(root, { hero: { delay: heroDelay } });
     reveals(root, { y: mobile ? 24 : 48 });
+    heroIntro(root, heroDelay);
     heroScroll(root);
     finalClose(root);
     if (desktop) {
