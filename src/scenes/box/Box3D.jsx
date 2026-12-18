@@ -67,6 +67,7 @@ export default function Box3D() {
       }
 
       const cur = { x: vw * 0.75, y: vh * 0.55, s: 0 };
+      let first = true; // el primer fotograma se coloca ya en su sitio (sin crecer desde cero)
       const t0 = performance.now();
       tick = () => {
         // Marcador más cercano al centro de la pantalla entre los visibles
@@ -74,7 +75,7 @@ export default function Box3D() {
         let bestD = Infinity;
         document.querySelectorAll('[data-box-anchor]').forEach((el) => {
           const r = el.getBoundingClientRect();
-          if (r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw || r.width === 0) return;
+          if (r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw || r.width < 8) return;
           const d = Math.hypot(r.left + r.width / 2 - vw / 2, r.top + r.height / 2 - vh / 2);
           if (d < bestD) {
             bestD = d;
@@ -84,7 +85,7 @@ export default function Box3D() {
         const tx = best ? best.left + best.width / 2 : cur.x;
         const ty = best ? best.top + best.height / 2 : cur.y;
         const ts = best ? Math.min(best.width, best.height) : 0;
-        const k = 0.14;
+        const k = first && best ? 1 : 0.14;
         cur.x += (tx - cur.x) * k;
         cur.y += (ty - cur.y) * k;
         cur.s += (ts - cur.s) * k;
@@ -102,9 +103,13 @@ export default function Box3D() {
         if (cur.s < 2) return;
         stage.place(cur.x, y, cur.s, vw, vh);
         stage.render();
+        if (first) {
+          first = false;
+          // fundido cruzado con la foto ya con la caja pintada en su sitio
+          requestAnimationFrame(() => document.documentElement.classList.add('box-live'));
+        }
       };
       gsap.ticker.add(tick);
-      document.documentElement.classList.add('box-live');
       ScrollTrigger.refresh();
     };
 

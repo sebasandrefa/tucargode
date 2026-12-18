@@ -14,6 +14,7 @@ export const boxState = {
   travel: 0, // escena 4 (travesía)
   drop: 0, // escena 5: px de caída antes de aterrizar
   open3: 0, // escena 3: reempaque
+  open0: 0, // escena 1: se abre al entrar en la caja
   lift: 0, // desplazamiento vertical extra en px (escena 3: «pesamos»)
   tiltX: 0,
   tiltY: 0,
