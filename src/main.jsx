@@ -2,7 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles/fonts.css';
 import './styles/global.css';
-import App from './App';
+import App from './scenes/SiteApp';
 import { DESKTOP_MOTION_QUERY } from './hooks/useMotionPreference';
 import { initOffscreenPause } from './lib/offscreen';
 

@@ -1,20 +1,18 @@
 import { useReducedMotion } from 'framer-motion';
-import { useMediaQuery } from './useMediaQuery';
 
 /**
- * En ordenadores (ratón y pantalla ancha) las animaciones ambientales del sitio
- * (avión, barcos, cinta, partículas) se mantienen siempre activas por decisión
- * de diseño del cliente. En móvil y tablet se respeta «reducir movimiento».
+ * Escritorio (ratón y pantalla ancha) sin «reducir movimiento»: aquí corren el
+ * scroll suave y las animaciones ambientales. «Reducir movimiento» se respeta
+ * en todos los dispositivos.
  */
-export const DESKTOP_MOTION_QUERY = '(min-width: 1024px) and (hover: hover) and (pointer: fine)';
+export const DESKTOP_MOTION_QUERY =
+  '(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)';
 
 export function isDesktopMotion() {
   return typeof window !== 'undefined' && window.matchMedia(DESKTOP_MOTION_QUERY).matches;
 }
 
-/** true si hay que reducir el movimiento (solo fuera de escritorio). */
+/** true si el usuario pidió reducir el movimiento. */
 export function useReduceMotion() {
-  const prefers = useReducedMotion();
-  const desktop = useMediaQuery(DESKTOP_MOTION_QUERY);
-  return Boolean(prefers) && !desktop;
+  return Boolean(useReducedMotion());
 }
