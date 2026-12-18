@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { gsap, ScrollTrigger } from '../../lib/gsap';
 import { boxState } from './boxState';
+import { introDone, whenIdle } from '../intro';
 
 /**
  * Un único canvas fijo: la caja vuela hasta el marcador [data-box-anchor] de la
@@ -40,6 +41,8 @@ export default function Box3D() {
       const coarse = matchMedia('(pointer: coarse)').matches;
       const lowEnd = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
       stage = createBoxStage(canvas, { quality: coarse || lowEnd ? 'low' : 'high', state: boxState });
+      await stage.warm();
+      if (!alive) return;
 
       let vw = innerWidth;
       let vh = innerHeight;
@@ -47,7 +50,7 @@ export default function Box3D() {
       onResize = () => {
         vw = innerWidth;
         vh = innerHeight;
-        stage.setSize(vw, vh, Math.min(devicePixelRatio || 1, coarse ? 1.5 : 1.75));
+        stage.setSize(vw, vh, Math.min(devicePixelRatio || 1, coarse ? 1.5 : 2));
         last = '';
       };
       onResize();
@@ -105,13 +108,11 @@ export default function Box3D() {
       ScrollTrigger.refresh();
     };
 
-    const kick = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 800));
-    if (document.readyState === 'complete') kick();
-    else addEventListener('load', kick, { once: true });
+    // La caja 3D se carga cuando termina la intro: mientras tanto se ve la foto fija
+    introDone.then(() => whenIdle(() => alive && start()));
 
     return () => {
       alive = false;
-      removeEventListener('load', kick);
       if (tick) gsap.ticker.remove(tick);
       if (onResize) removeEventListener('resize', onResize);
       if (onMove) removeEventListener('pointermove', onMove);

@@ -70,10 +70,7 @@ export function createBoxStage(canvas, { quality = 'high', state: shared } = {})
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = 0.45;
-  pmrem.dispose();
 
   const camera = new THREE.PerspectiveCamera(24, 1, 0.1, 100);
   camera.position.set(0, 0, 10);
@@ -86,7 +83,12 @@ export function createBoxStage(canvas, { quality = 'high', state: shared } = {})
   scene.add(key, rim, fill);
 
   // ---- Materiales ----
-  const loader = new THREE.TextureLoader();
+  const manager = new THREE.LoadingManager();
+  const texturesLoaded = new Promise((resolve) => {
+    manager.onLoad = resolve;
+    manager.onError = resolve;
+  });
+  const loader = new THREE.TextureLoader(manager);
   const res = quality === 'high' ? 1024 : 512;
   const map = loadTex(loader, `box/carton-color-${res}.webp`, { srgb: true });
   const normalMap = loadTex(loader, `box/carton-normal-${res}.webp`);
@@ -185,6 +187,27 @@ export function createBoxStage(canvas, { quality = 'high', state: shared } = {})
     box.scale.setScalar(Math.max(0.0001, (sizePx * worldPerPx) / 2.25));
   }
 
+  /**
+   * Prepara la GPU por partes, un trabajo por fotograma (entorno, shaders,
+   * texturas), para que la caja aparezca sin congelar el scroll.
+   */
+  async function warm() {
+    const frame = () => new Promise((r) => requestAnimationFrame(() => r()));
+    await texturesLoaded;
+    await frame();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
+    await frame();
+    if (renderer.compileAsync) await renderer.compileAsync(scene, camera);
+    else renderer.compile(scene, camera);
+    for (const t of [map, normalMap, roughnessMap]) {
+      await frame();
+      renderer.initTexture(t);
+    }
+    await frame();
+  }
+
   function render() {
     apply();
     renderer.render(scene, camera);
@@ -204,5 +227,5 @@ export function createBoxStage(canvas, { quality = 'high', state: shared } = {})
     });
   }
 
-  return { state, setSize, place, render, dispose, box };
+  return { state, setSize, place, render, warm, dispose, box };
 }
