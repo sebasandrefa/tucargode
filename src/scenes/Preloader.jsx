@@ -12,7 +12,7 @@ export const preloaderSeen = () => {
 
 /**
  * Entrada (≈2,8 s, solo la primera visita de la sesión): el logo se revela con
- * una máscara circular mientras el anel marca el progreso, el nombre sube en
+ * un disco que crece mientras el anillo marca el progreso, el nombre sube en
  * letras gigantes y al final el logo vuela hasta su sitio en el header mientras
  * la cortina se abre por la mitad.
  */
@@ -63,7 +63,8 @@ export default function Preloader({ onDone } = {}) {
         .from('.pre__char', { yPercent: 110, duration: 1, stagger: 0.05, ease: 'expo.out' }, 0)
         .to('.pre__ring', { strokeDashoffset: 0, duration: 1.7, ease: 'power2.inOut' }, 0)
         .to(count, { v: 100, duration: 1.7, ease: 'power2.inOut', onUpdate: () => (num.textContent = Math.round(count.v)) }, 0)
-        .fromTo('.pre__logo', { clipPath: 'circle(0% at 50% 50%)', scale: 1.25 }, { clipPath: 'circle(50% at 50% 50%)', scale: 1, duration: 1.1, ease: 'expo.out' }, 0.15)
+        .fromTo('.pre__disc', { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1.1, ease: 'expo.out' }, 0.15)
+        .fromTo('.pre__logo', { scale: 1.5 }, { scale: 1, duration: 1.4, ease: 'expo.out' }, 0.15)
         .from('.pre__cap, .pre__count', { autoAlpha: 0, y: 16, duration: 0.6, stagger: 0.1 }, 0.4)
         .to('.pre__char', { yPercent: -110, duration: 0.6, stagger: 0.03, ease: 'expo.in' }, 1.75)
         .to('.pre__ring, .pre__cap, .pre__count', { autoAlpha: 0, duration: 0.3 }, 1.8)
@@ -89,11 +90,13 @@ export default function Preloader({ onDone } = {}) {
         ))}
       </p>
       <div className="pre__mark">
+        <div className="pre__disc">
+          <img className="pre__logo" src={`${import.meta.env.BASE_URL}brand/tucargo-logo-512.webp`} alt="" width="256" height="256" />
+        </div>
         <svg className="pre__ringsvg" viewBox="0 0 100 100">
-          <circle className="pre__track" cx="50" cy="50" r="48" />
-          <circle className="pre__ring" cx="50" cy="50" r="48" pathLength="1" />
+          <circle className="pre__track" cx="50" cy="50" r="49" />
+          <circle className="pre__ring" cx="50" cy="50" r="49" pathLength="1" />
         </svg>
-        <img className="pre__logo" src={`${import.meta.env.BASE_URL}brand/tucargo-logo-512.webp`} alt="" width="256" height="256" />
       </div>
       <p className="pre__cap">Düsseldorf → Venezuela</p>
       <span className="pre__count">
