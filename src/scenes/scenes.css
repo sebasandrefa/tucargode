@@ -628,3 +628,115 @@ html.box-live .box-slot__img { opacity: 0; }
   html.cine-m .v2 .ven__copy .display,
   html.cine-m .ven__copy .display { font-size: clamp(2.1rem, 9.6vw, 2.8rem); }
 }
+
+/* =========================================================================
+   DIRECCIÓN DE ARTE — cada escena es un mundo de color del viaje de la caja:
+   noche atlántica → papel kraft → plano técnico alemán → océano → atardecer
+   venezolano → el rojo de la marca. Grano de película en todo el sitio.
+   ========================================================================= */
+.v2 em {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: -0.02em;
+  color: var(--v-em, var(--v-accent));
+  padding-right: 0.04em;
+}
+
+/* Grano de película: una textura fija, se compone una sola vez */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background: url('/grain.png') repeat;
+  background-size: 160px;
+  opacity: 0.9;
+}
+
+/* 1 · Noche atlántica con aurora */
+.v2 .scene--hero { --v-bg: #02070d; --v-em: #9fe6ff; background: var(--v-bg); }
+.aurora { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.aurora i {
+  position: absolute;
+  width: 72vmax;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  will-change: transform;
+}
+.aurora i:nth-child(1) { right: -24vmax; top: -30vmax; background: radial-gradient(closest-side, rgba(1, 185, 255, 0.26), transparent); animation: drift1 22s ease-in-out infinite alternate; }
+.aurora i:nth-child(2) { right: 4vmax; top: 8vmax; width: 52vmax; background: radial-gradient(closest-side, rgba(70, 92, 190, 0.22), transparent); animation: drift2 27s ease-in-out infinite alternate; }
+.aurora i:nth-child(3) { left: -26vmax; bottom: -40vmax; background: radial-gradient(closest-side, rgba(1, 140, 200, 0.16), transparent); animation: drift3 31s ease-in-out infinite alternate; }
+@keyframes drift1 { to { transform: translate(-14vmax, 10vmax) scale(1.15); } }
+@keyframes drift2 { to { transform: translate(10vmax, -8vmax) scale(0.85); } }
+@keyframes drift3 { to { transform: translate(16vmax, -6vmax) scale(1.2); } }
+.v2 .scene--hero .hero__mer { stroke: rgba(127, 227, 255, 0.12); }
+
+/* 2 · Papel kraft: la única escena clara, tinta oscura */
+.v2 .scene--story {
+  --v-bg: #ede3d1;
+  --v-bg-alt: #ede3d1;
+  --v-text: #17120d;
+  --v-muted: #574a3d;
+  --v-accent: #b3410d;
+  --v-em: #b3410d;
+  --v-line: rgba(23, 18, 13, 0.16);
+  background: radial-gradient(90% 70% at 85% 30%, #f6efe2 0%, transparent 70%), var(--v-bg);
+  color: var(--v-text);
+}
+.v2 .scene--story .story__ghost { -webkit-text-stroke: 1.5px rgba(23, 18, 13, 0.13); }
+
+/* 3 · Plano técnico: azul de proyecto, cuadrícula y amarillo señal */
+.v2 .scene--dus {
+  --v-bg: #061a33;
+  --v-text: #eef4fa;
+  --v-muted: #a3b8cf;
+  --v-accent: #4fcfff;
+  --v-em: #9fe6ff;
+  --v-line: rgba(255, 255, 255, 0.14);
+  background-color: var(--v-bg);
+  background-image:
+    linear-gradient(rgba(159, 230, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(159, 230, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(159, 230, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(159, 230, 255, 0.025) 1px, transparent 1px);
+  background-size: 240px 240px, 240px 240px, 48px 48px, 48px 48px;
+  background-position: -1px -1px;
+}
+.v2 .scene--dus .hud--card { background: rgba(6, 26, 51, 0.95); }
+.v2 .scene--dus .hud--seal { color: #061a33; }
+
+/* 4 · Océano profundo */
+.v2 .scene--trav { --v-bg: #03131f; --v-bg-alt: #041c2c; --v-em: #9fe6ff; }
+.v2 .trav__panel--intro { background: radial-gradient(120% 70% at 50% 118%, rgba(4, 70, 110, 0.6) 0%, transparent 62%), var(--v-bg); }
+
+/* 5 · Atardecer venezolano */
+.v2 .scene--ven { --v-bg: #160a06; --v-text: #fbf3e8; --v-muted: #e4d2bd; --v-accent: #e6c08a; --v-em: #e6c08a; }
+.v2 .ven__media::after {
+  background:
+    linear-gradient(200deg, rgba(230, 140, 70, 0.18), transparent 45%),
+    linear-gradient(90deg, rgba(28, 10, 4, 0.92) 0%, rgba(28, 10, 4, 0.5) 42%, transparent 72%),
+    linear-gradient(0deg, rgba(28, 10, 4, 0.65), transparent 32%);
+}
+@media (max-width: 767px) {
+  html.cine-m .v2 .ven__media::after,
+  .v2 .ven__media::after { background: linear-gradient(200deg, rgba(230, 140, 70, 0.16), transparent 45%), linear-gradient(0deg, var(--v-bg) 22%, rgba(28, 10, 4, 0.5) 50%, transparent 72%); }
+}
+
+/* 6 · El rojo de la marca */
+.v2 .scene--final {
+  --v-bg: #6e1d1a;
+  --v-text: #fbf1ea;
+  --v-muted: #ecc9bf;
+  --v-accent: #f3d9c4;
+  --v-em: #f3d9c4;
+  --v-line: rgba(255, 244, 236, 0.45);
+  background: radial-gradient(80% 90% at 82% 18%, #9a2e28 0%, transparent 62%), var(--v-bg);
+}
+.v2 .scene--final .cta--main { background: #fbf1ea; color: #6e1d1a; }
+@media (hover: hover) and (pointer: fine) { .v2 .scene--final .cta--main:hover { background: #ffffff; } }
+.v2 .scene--final .cta:focus-visible { outline-color: #fff4ec; }
+
+@media (prefers-reduced-motion: reduce) { .aurora i { animation: none; } }
