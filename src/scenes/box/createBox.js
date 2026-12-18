@@ -162,7 +162,7 @@ export function createBoxStage(canvas, { quality = 'high', state: shared } = {})
   const state = shared ?? { rotX: 0.32, rotY: -0.62, rotZ: 0, spin: 0, turn: 0, open: 0, tiltX: 0, tiltY: 0 };
 
   function apply() {
-    const yaw = state.rotY + (state.spin || 0) + (state.turn || 0) + (state.turn3 || 0) + state.tiltY;
+    const yaw = state.rotY + (state.spin || 0) + (state.turn || 0) + (state.turn3 || 0) + (state.travel || 0) + state.tiltY;
     const open = Math.min(1, (state.open || 0) + (state.open3 || 0));
     box.rotation.set(state.rotX + state.tiltX, yaw, state.rotZ);
     flapFront.rotation.x = open * 2.1;

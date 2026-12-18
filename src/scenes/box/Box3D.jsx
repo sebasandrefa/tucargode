@@ -66,8 +66,8 @@ export default function Box3D() {
         let bestD = Infinity;
         document.querySelectorAll('[data-box-anchor]').forEach((el) => {
           const r = el.getBoundingClientRect();
-          if (r.bottom < 0 || r.top > vh || r.width === 0) return;
-          const d = Math.abs(r.top + r.height / 2 - vh / 2);
+          if (r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw || r.width === 0) return;
+          const d = Math.hypot(r.left + r.width / 2 - vw / 2, r.top + r.height / 2 - vh / 2);
           if (d < bestD) {
             bestD = d;
             best = r;
@@ -85,7 +85,7 @@ export default function Box3D() {
         const bob = Math.sin((performance.now() - t0) / 900) * Math.min(cur.s, 400) * 0.012;
 
         const y = cur.y + bob + boxState.lift;
-        const sig = [cur.x, y, cur.s, boxState.rotX, boxState.spin, boxState.turn, boxState.turn3, boxState.open, boxState.open3, boxState.tiltX, boxState.tiltY]
+        const sig = [cur.x, y, cur.s, boxState.rotX, boxState.spin, boxState.turn, boxState.turn3, boxState.travel, boxState.open, boxState.open3, boxState.tiltX, boxState.tiltY]
           .map((n) => n.toFixed(3))
           .join();
         if (sig === last) return;
