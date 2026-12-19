@@ -411,17 +411,8 @@ html.box-live .box-slot__img { opacity: 0; }
   .scene--hero { padding-top: calc(var(--header-h, 64px) + 32px); }
 }
 
-/* Sin pin también con «reducir movimiento» */
-@media (prefers-reduced-motion: reduce) {
-  .story__beats { gap: 56px; }
-  .story__beat { grid-area: auto; }
-  .trav__track { flex-direction: column; width: 100%; height: auto; }
-  .trav__panel { width: 100%; min-height: 100svh; }
-  .v2 .cta { transition: none; }
-}
-
-/* Escena 3 sin pin (móvil o «reducir movimiento»): la caja y debajo las fichas, en columna */
-@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+/* Escena 3 en móvil sin el modo cinematográfico: la caja y debajo las fichas, en columna */
+@media (max-width: 767px) {
   .dus__stage { display: flex; flex-direction: column; align-items: stretch; gap: 10px; min-height: 0; }
   .dus__box { align-self: center; }
   .hud { position: static; }
@@ -430,9 +421,6 @@ html.box-live .box-slot__img { opacity: 0; }
   .hud--seal { order: 3; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ven__box { display: none; }
-}
 
 /* ===== Escenas 6–8: secciones reutilizadas con el sistema visual v2 ===== */
 .v2 .lazy-zone .section.theme-light,
@@ -774,7 +762,7 @@ body::after {
 @media (hover: hover) and (pointer: fine) { .v2 .scene--final .cta--main:hover { background: #ffffff; } }
 .v2 .scene--final .cta:focus-visible { outline-color: #fff4ec; }
 
-@media (prefers-reduced-motion: reduce) { .aurora i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .aurora i, .pre__rec { animation: none; } }
 
 /* =========================================================================
    SECCIONES DEL MEDIO con la misma dirección de arte: ritmo noche / papel /
