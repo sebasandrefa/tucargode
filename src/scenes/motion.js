@@ -263,13 +263,7 @@ function sceneTransitions(root, { angle }) {
 export function initSceneMotion(root, { heroDelay = 0 } = {}) {
   const mm = gsap.matchMedia();
   mm.add(MQ, (ctx) => {
-    const { desktop, mobile, reduce } = ctx.conditions;
-    if (reduce) {
-      gsap.utils.toArray('[data-reveal], [data-split]', root).forEach((el) =>
-        gsap.from(el, { autoAlpha: 0, duration: 0.6, scrollTrigger: { trigger: el, start: 'top 90%', once: true } }),
-      );
-      return;
-    }
+    const { desktop, mobile } = ctx.conditions;
     // Cada escena se monta por separado: si una falla en algún navegador, las demás siguen
     const safe = (name, fn) => {
       try {
