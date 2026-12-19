@@ -63,7 +63,9 @@ export default function SiteApp() {
     const heroDelay = preloaderSeen() ? 0.15 : 0.05;
     let undo = () => {};
     let alive = true;
-    document.fonts.ready.then(() => {
+    // Esperar las fuentes, pero nunca más de 1,2 s (en algunos Safari fonts.ready no llega a resolverse)
+    const fontsReady = Promise.race([document.fonts?.ready ?? Promise.resolve(), new Promise((r) => setTimeout(r, 1200))]);
+    fontsReady.then(() => {
       if (alive) undo = initSceneMotion(rootRef.current, { heroDelay });
       markMotionReady();
     });
