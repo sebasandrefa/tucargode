@@ -270,20 +270,29 @@ export function initSceneMotion(root, { heroDelay = 0 } = {}) {
       );
       return;
     }
-    splitHeadings(root, { hero: { delay: heroDelay } });
-    reveals(root, { y: mobile ? 24 : 48 });
-    heroIntro(root, heroDelay);
-    heroScroll(root);
-    finalClose(root);
+    // Cada escena se monta por separado: si una falla en algún navegador, las demás siguen
+    const safe = (name, fn) => {
+      try {
+        return fn();
+      } catch (err) {
+        console.error(`[escena ${name}]`, err);
+        return undefined;
+      }
+    };
+    safe('títulos', () => splitHeadings(root, { hero: { delay: heroDelay } }));
+    safe('revelados', () => reveals(root, { y: mobile ? 24 : 48 }));
+    safe('hero', () => heroIntro(root, heroDelay));
+    safe('entrada', () => heroScroll(root));
+    safe('final', () => finalClose(root));
     // Las mismas escenas fijadas en escritorio y en móvil (con su propio layout: html.cine-m)
     const html = document.documentElement;
     html.classList.toggle('cine-m', Boolean(mobile));
     if (mobile) ScrollTrigger.refresh();
-    storyPin(root);
-    dusPin(root);
-    travHorizontal(root);
-    venPin(root, { at: desktop ? '62% 52%' : '50% 36%' });
-    const undoTransitions = sceneTransitions(root, { angle: desktop ? 34 : 14 });
+    safe('historia', () => storyPin(root));
+    safe('düsseldorf', () => dusPin(root));
+    safe('travesía', () => travHorizontal(root));
+    safe('llegada', () => venPin(root, { at: desktop ? '62% 52%' : '50% 36%' }));
+    const undoTransitions = safe('transiciones', () => sceneTransitions(root, { angle: desktop ? 34 : 14 })) || (() => {});
     return () => {
       undoTransitions();
       html.classList.remove('cine-m');
