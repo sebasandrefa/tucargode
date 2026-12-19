@@ -9,7 +9,6 @@ import { introDone, whenIdle } from '../intro';
  * «reducir movimiento» se queda la imagen fija dentro de cada marcador.
  */
 const canUse3D = () => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
   try {
     const c = document.createElement('canvas');
     const gl = c.getContext('webgl2') || c.getContext('webgl');

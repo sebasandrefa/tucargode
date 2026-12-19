@@ -18,7 +18,7 @@ const tc = (t) => {
 const KEY = 'tc-preloader-seen';
 export const preloaderSeen = () => {
   try {
-    return sessionStorage.getItem(KEY) === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return sessionStorage.getItem(KEY) === '1';
   } catch {
     return true;
   }
